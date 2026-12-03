@@ -1,1146 +1,1636 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Younes Mazed — Aerodynamics, CFD & Propulsion Engineer</title>
+  <title>Younes Mazed — Aerodynamics, CFD &amp; Propulsion Engineer</title>
 
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <!-- Fonts: Formal Editorial Sans + Clean Mono for Metrics -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet v1.9.4 CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            aeroBg: '#090B0F',
-            aeroSurface: '#11161F',
-            aeroSurfaceHover: '#161D29',
-            aeroBorder: '#1E293B',
-            aeroCyan: '#00D4FF',
-            aeroAmber: '#F59E0B',
-            aeroEmerald: '#10B981',
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
-    /* Base Reset & Scrollbar */
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #f2f2f2;
+      --border: #e6e6e6;
+      --border-strong: #d0d0d0;
+      --ink-black: #111111;
+      --ink-dark: #2a2a2a;
+      --ink-muted: #666666;
+      --ink-light: #8a8a8a;
+      --gold: #c8961e;
+      --gold-bright: #e0ad26;
+      --gold-soft: #fbf6e8;
+      --gold-border: #ead49b;
+      --radius: 6px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
     * {
       box-sizing: border-box;
-    }
-
-    body {
-      background-color: #090B0F;
-      color: #E2E8F0;
-      font-family: 'Inter', sans-serif;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
     }
 
-    /* Custom subtle scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090B0F;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E293B;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+    html, body {
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--ink-black);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Leaflet Dark Aerospace Basemap Filter */
-    .leaflet-container {
-      background: #090B0F !important;
-      font-family: 'Inter', sans-serif !important;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .leaflet-tile-pane {
-      filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(55%);
-    }
-
-    .leaflet-control-attribution {
-      background: rgba(9, 11, 15, 0.78) !important;
-      color: #64748B !important;
-      font-family: 'JetBrains Mono', monospace !important;
-      font-size: 10px !important;
-      border-top-left-radius: 6px;
-      padding: 2px 6px !important;
-    }
-    .leaflet-control-attribution a {
-      color: #94A3B8 !important;
-    }
-
-    .leaflet-control-zoom {
-      border: 1px solid #1E293B !important;
-      border-radius: 8px !important;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
-    }
-    .leaflet-control-zoom a {
-      background-color: #11161F !important;
-      color: #CBD5E1 !important;
-      border-bottom: 1px solid #1E293B !important;
-    }
-    .leaflet-control-zoom a:hover {
-      background-color: #161D29 !important;
-      color: #00D4FF !important;
-    }
-
-    /* Custom Pulsing Map Markers */
-    .marker-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    button {
+      font-family: inherit;
       cursor: pointer;
     }
 
-    .marker-core {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid #090B0F;
-      position: relative;
-      z-index: 2;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    /* ---------------- TOP NAVIGATION ---------------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .marker-ring {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      z-index: 1;
-      opacity: 0.45;
-      animation: radarPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
     }
 
-    .marker-wrapper.active .marker-core {
-      transform: scale(1.35);
+    .brand-accent {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 2px;
     }
 
-    .marker-label {
-      position: absolute;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(9, 11, 15, 0.9);
-      border: 1px solid #1E293B;
-      color: #F8FAFC;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-black);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--ink-black);
+      color: #ffffff;
+      border: 1px solid var(--ink-black);
+      padding: 9px 16px;
+      border-radius: var(--radius);
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
-      padding: 2px 7px;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111111;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-black);
+      background: var(--bg-subtle);
+    }
+
+    /* ---------------- PROFILE HERO BAND ---------------- */
+    .profile-band {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 28px;
+    }
+
+    .profile-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    /* Dedicated Photo Frame */
+    .photo-frame {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ink-black);
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-frame.no-photo img {
+      display: none;
+    }
+
+    .photo-frame.no-photo .photo-fallback {
+      display: flex;
+    }
+
+    .photo-initials {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .photo-hint {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bbbbbb;
+      margin-top: 4px;
+    }
+
+    .profile-text h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-black);
+      line-height: 1.2;
+    }
+
+    .profile-subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-top: 3px;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .meta-pill.location-pill {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #705107;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .meta-pill.location-pill:hover {
+      background: #f6eccf;
+    }
+
+    .dot-gold {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      min-width: 128px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-top: 2px;
+    }
+
+    /* ---------------- MAIN SPLIT WORKSPACE ---------------- */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(460px, 1.08fr) minmax(420px, 0.92fr);
+      min-height: calc(100vh - 210px);
+    }
+
+    /* LEFT: PROJECTS CATALOG */
+    .projects-panel {
+      padding: 24px 28px 40px;
+      border-right: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .project-count {
+      font-size: 12.5px;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    /* Filter & Sort Bar (Editorial Catalog Style) */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink-black);
+      color: var(--ink-black);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-black);
+      border-color: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .sort-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-black);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      border-color: var(--ink-black);
+    }
+
+    /* Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .project-card.active {
+      border-color: var(--ink-black);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8a640d;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 8px;
       border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
     }
 
-    @keyframes radarPulse {
-      0% {
-        transform: scale(0.5);
-        opacity: 0.85;
+    .card-location {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+    }
+
+    .card-org {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .card-summary {
+      font-size: 13px;
+      color: var(--ink-dark);
+      margin-top: 8px;
+    }
+
+    .card-chevron {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-light);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .project-card.active .card-chevron {
+      background: var(--ink-black);
+      border-color: var(--ink-black);
+      color: var(--gold-bright);
+    }
+
+    /* Inline Expanded Dossier */
+    .card-details {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 16px 18px 18px;
+    }
+
+    .project-card.active .card-details {
+      display: block;
+    }
+
+    .detail-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .detail-tab:hover {
+      color: var(--ink-black);
+    }
+
+    .detail-tab.active {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--ink-black);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .detail-list {
+      padding-left: 18px;
+      color: var(--ink-dark);
+      font-size: 13px;
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .metric-k {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .metric-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-black);
+      margin-top: 2px;
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .stack-tag {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-dark);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .visual-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-top: 12px;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+
+    .visual-box:hover {
+      border-color: var(--ink-black);
+    }
+
+    .visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* RIGHT: STICKY INTERACTIVE MAP */
+    .map-panel {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot-black {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-black);
+      border: 2px solid var(--gold);
+    }
+
+    .legend-dot-gold {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--ink-black);
+    }
+
+    #map {
+      flex: 1;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .map-footer-bar {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .map-coords {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dark);
+    }
+
+    /* Custom Leaflet Markers */
+    .pin-project {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111111;
+      border: 3px solid #c8961e;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .pin-project.selected {
+      transform: scale(1.28);
+      background: #c8961e;
+      border-color: #111111;
+    }
+
+    .pin-current {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #c8961e;
+      border: 3px solid #111111;
+      box-shadow: 0 0 0 6px rgba(200, 150, 30, 0.22);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .popup-city {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink-black);
+    }
+
+    .popup-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ---------------- FOOTER / CONTACT ---------------- */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #111111;
+      color: #ffffff;
+      padding: 28px;
+    }
+
+    .footer-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: #cccccc;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    /* ---------------- MODALS ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.65);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card.wide {
+      max-width: 820px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .modal-close:hover {
+      border-color: var(--ink-black);
+      color: var(--ink-black);
+    }
+
+    .cv-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .cv-option:hover {
+      border-color: var(--ink-black);
+      background: var(--bg-subtle);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
       }
-      70% {
-        transform: scale(1.35);
-        opacity: 0;
+      .projects-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
       }
-      100% {
-        transform: scale(1.35);
-        opacity: 0;
+      .map-panel {
+        position: relative;
+        top: 0;
+        height: 480px;
+      }
+      .nav-links {
+        display: none;
       }
     }
 
-    /* Subtle grid background for SVG plots */
-    .telemetry-grid {
-      background-image:
-        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-
-    /* Smooth fade-in for detail view */
-    .fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 600px) {
+      .topbar, .profile-band, .projects-panel {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .profile-left {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
-<body class="bg-aeroBg text-slate-200 antialiased selection:bg-aeroCyan/20 selection:text-aeroCyan">
+<body>
 
-  <!-- ==================== TOP NAVIGATION / STATUS HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-aeroSurface/95 backdrop-blur-md border-b border-aeroBorder px-4 lg:px-6 py-3">
-    <div class="max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-accent"></span>
+      YOUNES MAZED
+    </a>
 
-      <!-- Left: Brand Identity -->
-      <div class="flex items-center justify-between lg:justify-start gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-aeroBg border border-aeroCyan/40 flex items-center justify-center shadow-[0_0_15px_rgba(0,212,255,0.15)]">
-            <span class="font-display font-bold text-aeroCyan text-sm tracking-wider">YM</span>
-          </div>
-          <div>
-            <h1 class="font-display font-bold text-white text-base sm:text-lg tracking-wider leading-tight">
-              YOUNES MAZED
-            </h1>
-            <p class="font-mono text-[11px] sm:text-xs text-slate-400 leading-tight mt-0.5">
-              Aerodynamics · CFD · Propulsion Engineer <span class="text-aeroCyan">|</span> M.Eng. Honors (17.4/20)
-            </p>
-          </div>
-        </div>
-      </div>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#map-section">Engineering Map</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-      <!-- Center: Pulsing Live Status Pill -->
-      <div class="flex items-center justify-start lg:justify-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-aeroEmerald/10 border border-aeroEmerald/35 text-aeroEmerald font-mono text-[10px] sm:text-[11px] font-semibold tracking-wide">
-          <span class="relative flex h-2.5 w-2.5 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-aeroEmerald opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-aeroEmerald"></span>
-          </span>
-          <span class="truncate">BASED IN FRANCE · EU CITIZEN (NO VISA REQ. CH/EU) · AVAILABLE IMMEDIATELY</span>
-        </div>
-      </div>
-
-      <!-- Right: Action Links & CV Modal Trigger -->
-      <div class="flex items-center flex-wrap gap-2">
-        <a href="mailto:younesmazed@gmail.com"
-           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-aeroBg border border-aeroBorder hover:border-aeroCyan/50 hover:text-aeroCyan text-slate-300 text-xs font-medium transition-colors"
-           title="Email Younes Mazed">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>Email</span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/younes-mazed-786a17230/" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-aeroBg border border-aeroBorder hover:border-aeroCyan/50 hover:text-aeroCyan text-slate-300 text-xs font-medium transition-colors"
-           title="LinkedIn Profile">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-          </svg>
-          <span>LinkedIn</span>
-        </a>
-
-        <a href="https://github.com/younesmazed" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-aeroBg border border-aeroBorder hover:border-aeroCyan/50 hover:text-aeroCyan text-slate-300 text-xs font-medium transition-colors"
-           title="GitHub Repositories">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-
-        <button id="openCvModalBtn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-aeroCyan text-aeroBg hover:bg-cyan-300 font-semibold text-xs transition-colors shadow-[0_0_16px_rgba(0,212,255,0.28)]">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Download CV</span>
-        </button>
-      </div>
-
+    <div class="nav-actions">
+      <a href="https://www.linkedin.com/in/younes-mazed-786a17230/" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
+      <button type="button" class="btn-primary" id="openCvBtn">Download CV</button>
     </div>
   </header>
 
-  <!-- ==================== MAIN SPLIT-SCREEN WORKSPACE ==================== -->
-  <main class="flex flex-col lg:flex-row lg:h-[calc(100vh-65px)] w-full overflow-hidden">
-
-    <!-- LEFT PANE: INTERACTIVE EUROPEAN TELEMETRY MAP (~58%) -->
-    <section class="relative w-full lg:w-[58%] h-[46vh] min-h-[340px] lg:h-full border-b lg:border-b-0 lg:border-r border-aeroBorder bg-aeroBg">
-      <!-- Leaflet Map Container -->
-      <div id="europeMap" class="w-full h-full z-10"></div>
-
-      <!-- Floating Top-Right Telemetry HUD -->
-      <div class="absolute top-3 right-3 z-[400] bg-aeroSurface/90 backdrop-blur-md border border-aeroBorder rounded-xl p-3 shadow-2xl max-w-[260px]">
-        <div class="flex items-center justify-between gap-3 mb-1.5">
-          <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">TELEMETRY LOCK</span>
-          <span class="w-2 h-2 rounded-full bg-aeroCyan animate-pulse"></span>
-        </div>
-        <div id="hudLocation" class="font-display font-semibold text-xs sm:text-sm text-white truncate">
-          Europe Overview
-        </div>
-        <div id="hudCoords" class="font-mono text-[11px] text-aeroCyan mt-0.5">
-          LAT 51.2000° N · LON 9.5000° E
-        </div>
-        <button id="resetViewBtn" type="button"
-                class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-aeroBg hover:bg-aeroSurfaceHover border border-aeroBorder hover:border-aeroCyan/50 text-slate-200 hover:text-aeroCyan font-mono text-[11px] transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
-          </svg>
-          <span>Reset Europe View</span>
-        </button>
-      </div>
-
-      <!-- Floating Bottom-Left Map Legend -->
-      <div class="absolute bottom-4 left-3 z-[400] bg-aeroSurface/90 backdrop-blur-md border border-aeroBorder rounded-xl px-3 py-2.5 shadow-xl">
-        <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">MAP LEGEND</div>
-        <div class="flex flex-col gap-1.5 text-[11px] font-mono">
-          <div class="flex items-center gap-2 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-aeroCyan shadow-[0_0_8px_#00D4FF]"></span>
-            <span>Aero / CFD Hub</span>
+  <!-- PROFILE HERO WITH PHOTO SLOT -->
+  <section class="profile-band">
+    <div class="profile-inner">
+      <div class="profile-left">
+        <!--
+          TO ADD YOUR PHOTO:
+          Upload a square portrait named "profile.jpg" into your GitHub repository root.
+          It will automatically replace the "YM" monogram below.
+        -->
+        <div class="photo-frame" id="photoFrame">
+          <img src="profile.jpg" alt="Younes Mazed" onerror="document.getElementById('photoFrame').classList.add('no-photo');" />
+          <div class="photo-fallback">
+            <span class="photo-initials">YM</span>
+            <span class="photo-hint">profile.jpg</span>
           </div>
-          <div class="flex items-center gap-2 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-aeroAmber shadow-[0_0_8px_#F59E0B]"></span>
-            <span>Thermal / Wind Tunnel Hub</span>
-          </div>
-          <div class="flex items-center gap-2 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-aeroEmerald shadow-[0_0_8px_#10B981]"></span>
-            <span>Current Base (Mont-Saint-Martin)</span>
+        </div>
+
+        <div class="profile-text">
+          <h1>Younes Mazed</h1>
+          <div class="profile-subtitle">Aerodynamics, CFD &amp; Propulsion Engineer &middot; M.Eng. Honors (17.4/20)</div>
+          <div class="profile-meta">
+            <button type="button" class="meta-pill location-pill" id="focusLocationBtn" title="Center map on Current Location">
+              <span class="dot-gold"></span>
+              Current Location: Mont-Saint-Martin, France
+            </button>
+            <span class="meta-pill">EU Citizen &middot; Immediate Relocation (CH / EU)</span>
+            <span class="meta-pill">FR &middot; EN &middot; IT</span>
           </div>
         </div>
       </div>
+
+      <div class="profile-stats">
+        <div class="stat-box">
+          <div class="stat-label">Publication</div>
+          <div class="stat-value">ASME GT2027</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Core Focus</div>
+          <div class="stat-value">CFD &amp; Wind Tunnel</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Availability</div>
+          <div class="stat-value">Immediate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: PROJECTS PANEL -->
+    <section class="projects-panel" id="projects">
+      <div class="panel-header">
+        <h2>Engineering Projects</h2>
+        <span class="project-count" id="projectCount">5 projects</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="filterGroup">
+          <button type="button" class="filter-btn active" data-cat="All">All</button>
+          <button type="button" class="filter-btn" data-cat="CFD &amp; Aero">CFD &amp; Aero</button>
+          <button type="button" class="filter-btn" data-cat="Experimental">Experimental</button>
+          <button type="button" class="filter-btn" data-cat="Thermal">Thermal</button>
+          <button type="button" class="filter-btn" data-cat="Motorsport">Motorsport</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="alpha" selected>Alphabetical, A–Z</option>
+            <option value="recent">Most Recent First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="project-list" id="projectList"></div>
     </section>
 
-    <!-- RIGHT PANE: SYNCHRONIZED ENGINEERING DOSSIER & PROJECT EXPLORER (~42%) -->
-    <section class="w-full lg:w-[42%] lg:h-full flex flex-col bg-aeroBg overflow-hidden">
-
-      <!-- VIEW 1: PROJECT LIST / EXPLORER -->
-      <div id="projectListView" class="flex flex-col h-full overflow-hidden">
-
-        <!-- Filter Bar -->
-        <div class="p-4 border-b border-aeroBorder bg-aeroSurface/50 shrink-0">
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="font-display font-semibold text-sm uppercase tracking-wider text-slate-200">
-              Engineering Dossier
-            </h2>
-            <span class="font-mono text-[11px] text-slate-400">3 Hubs · 4 Projects</span>
-          </div>
-          <div id="filterContainer" class="flex flex-wrap gap-1.5">
-            <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroCyan/15 text-aeroCyan border border-aeroCyan/40 transition-colors">
-              All
-            </button>
-            <button data-filter="experimental" class="filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroSurface text-slate-400 border border-aeroBorder hover:text-slate-200 transition-colors">
-              Experimental &amp; Wind Tunnel
-            </button>
-            <button data-filter="cfd" class="filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroSurface text-slate-400 border border-aeroBorder hover:text-slate-200 transition-colors">
-              CFD &amp; Automation
-            </button>
-            <button data-filter="thermal" class="filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroSurface text-slate-400 border border-aeroBorder hover:text-slate-200 transition-colors">
-              Thermal &amp; Motorsport
-            </button>
-          </div>
-        </div>
-
-        <!-- Scrollable Cards Container -->
-        <div id="cardsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
-          <!-- Cards dynamically rendered by JS -->
-        </div>
-
-        <!-- Compact Technical Stack Footer Strip -->
-        <div class="p-3.5 border-t border-aeroBorder bg-aeroSurface/80 shrink-0">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">CORE ENGINEERING STACK</span>
-            <span class="font-mono text-[10px] text-aeroCyan">CLICK ANY PIN OR CARD TO INSPECT</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">STAR-CCM+</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">OpenFOAM</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">Python</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">Java Macros</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">MATLAB</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">CATIA</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">SolidWorks</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">2D PIV</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">Arduino DAQ</span>
-            <span class="px-2 py-0.5 rounded bg-aeroBg border border-aeroBorder font-mono text-[10px] text-slate-300">ASYST 1D</span>
-          </div>
+    <!-- RIGHT: INTERACTIVE EUROPEAN MAP -->
+    <aside class="map-panel" id="map-section">
+      <div class="map-toolbar">
+        <span class="map-title">Project &amp; Location Map</span>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot-black"></span> Project Site</span>
+          <span class="legend-item"><span class="legend-dot-gold"></span> Current Location</span>
+          <button type="button" class="btn-outline" id="resetMapBtn" style="padding: 4px 10px; font-size: 11px;">Reset View</button>
         </div>
       </div>
 
-      <!-- VIEW 2: PROJECT DEEP-DIVE DRAWER (Inline inside Right Pane so Map Stays Visible) -->
-      <div id="projectDetailView" class="hidden flex-col h-full overflow-hidden fade-in">
-        <!-- Detail Header -->
-        <div class="p-4 border-b border-aeroBorder bg-aeroSurface/90 shrink-0">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <button id="backToListBtn" type="button"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-aeroBg border border-aeroBorder hover:border-aeroCyan/50 text-slate-200 hover:text-aeroCyan font-mono text-xs transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              <span>Back to All Projects</span>
-            </button>
-            <span id="detailCoords" class="font-mono text-[11px] text-slate-400"></span>
-          </div>
+      <div id="map"></div>
 
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap mb-1">
-                <span id="detailCity" class="font-mono text-[11px] uppercase tracking-wider text-aeroCyan"></span>
-                <span id="detailBadge" class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold"></span>
-              </div>
-              <h2 id="detailTitle" class="font-display font-bold text-lg text-white leading-snug"></h2>
-              <p id="detailSubtitle" class="text-xs text-slate-400 mt-0.5"></p>
-            </div>
-          </div>
-
-          <!-- Metric Stat Boxes -->
-          <div id="detailMetrics" class="grid grid-cols-3 gap-2 mt-3.5">
-            <!-- Dynamically filled -->
-          </div>
-
-          <!-- 3 Interactive Tabs -->
-          <div class="flex gap-1.5 mt-4 border-t border-aeroBorder pt-3">
-            <button data-tab="overview" class="detail-tab-btn flex-1 py-1.5 px-2 rounded-lg font-mono text-[11px] font-semibold transition-colors">
-              Overview
-            </button>
-            <button data-tab="methodology" class="detail-tab-btn flex-1 py-1.5 px-2 rounded-lg font-mono text-[11px] font-semibold transition-colors">
-              Methodology &amp; Stack
-            </button>
-            <button data-tab="results" class="detail-tab-btn flex-1 py-1.5 px-2 rounded-lg font-mono text-[11px] font-semibold transition-colors">
-              Results &amp; Visuals
-            </button>
-          </div>
-        </div>
-
-        <!-- Scrollable Tab Content -->
-        <div id="detailTabContent" class="flex-1 overflow-y-auto p-4 space-y-4">
-          <!-- Dynamically filled -->
-        </div>
+      <div class="map-footer-bar">
+        <span id="mapFocusLabel">Europe Overview &middot; Click any project or pin</span>
+        <span class="map-coords" id="mapCoords">51.50° N, 10.50° E</span>
       </div>
-
-    </section>
+    </aside>
   </main>
 
-  <!-- ==================== CV DOWNLOAD MODAL ==================== -->
-  <div id="cvModal" class="hidden fixed inset-0 z-[1000] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-aeroSurface border border-aeroBorder rounded-2xl max-w-md w-full p-5 shadow-2xl fade-in">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 class="font-display font-bold text-white text-lg">Download Curriculum Vitae</h3>
-          <p class="font-mono text-[11px] text-slate-400">Select the tailored PDF version for your team</p>
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div>
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px;">
+          Younes Mazed <span style="color: var(--gold-bright);">/</span> Engineering Portfolio
         </div>
-        <button id="closeCvModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-aeroBg transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <div style="font-size: 12px; color: #999999; margin-top: 3px;">
+          Current Location: Mont-Saint-Martin, France &middot; Open to Switzerland &amp; Europe
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:younesmazed@gmail.com">younesmazed@gmail.com</a>
+        <a href="tel:+33749307236">+33 7 49 30 72 36</a>
+        <a href="https://www.linkedin.com/in/younes-mazed-786a17230/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/YounesMazed" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CV DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="cvModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Download Curriculum Vitae</h3>
+        <button type="button" class="modal-close" data-close="cvModal">&times;</button>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-muted);">
+        Select the version tailored to your role. (Upload both PDF files to the root of your GitHub repository so these buttons download immediately.)
+      </p>
+
+      <div class="cv-option">
+        <div>
+          <div style="font-weight: 700; font-size: 14px;">Aerodynamics &amp; CFD Engineer CV</div>
+          <div style="font-size: 12px; color: var(--ink-muted);">Focus: External aero, OpenFOAM/STAR-CCM+, wind tunnel PIV, motorsport</div>
+        </div>
+        <a href="CV-Mazed-Younes_2.pdf" download class="btn-primary">PDF</a>
       </div>
 
-      <div class="space-y-2.5 mt-4">
-        <a href="CV-Mazed-Younes-Aero-CFD.pdf" download
-           class="flex items-center justify-between p-3.5 rounded-xl bg-aeroBg border border-aeroBorder hover:border-aeroCyan/60 group transition-colors">
-          <div>
-            <div class="font-display font-semibold text-sm text-white group-hover:text-aeroCyan transition-colors">
-              Aerodynamics &amp; CFD Engineer CV
-            </div>
-            <div class="font-mono text-[11px] text-slate-400 mt-0.5">
-              Focus: F1 Aero, Wind Tunnel PIV, OpenFOAM, STAR-CCM+
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-aeroCyan/15 text-aeroCyan font-mono text-xs font-semibold">PDF</span>
-        </a>
-
-        <a href="CV-Mazed-Younes-Mechanical-Thermal.pdf" download
-           class="flex items-center justify-between p-3.5 rounded-xl bg-aeroBg border border-aeroBorder hover:border-aeroAmber/60 group transition-colors">
-          <div>
-            <div class="font-display font-semibold text-sm text-white group-hover:text-aeroAmber transition-colors">
-              Mechanical, Thermal &amp; Propulsion CV
-            </div>
-            <div class="font-mono text-[11px] text-slate-400 mt-0.5">
-              Focus: Aerothermal, Turbomachinery, 1D ASYST, ASME GT2027
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-aeroAmber/15 text-aeroAmber font-mono text-xs font-semibold">PDF</span>
-        </a>
-      </div>
-
-      <div class="mt-4 pt-3 border-t border-aeroBorder flex items-center justify-between text-[11px] font-mono text-slate-400">
-        <span>Tip: Place your PDF files next to index.html</span>
-        <a href="mailto:younesmazed@gmail.com?subject=CV%20Request%20-%20Younes%20Mazed" class="text-aeroCyan hover:underline">Request via Email</a>
+      <div class="cv-option">
+        <div>
+          <div style="font-weight: 700; font-size: 14px;">Mechanical, Thermal &amp; Energy CV</div>
+          <div style="font-size: 12px; color: var(--ink-muted);">Focus: Heat transfer, aerothermal, 1D/3D fluid systems, turbomachinery</div>
+        </div>
+        <a href="CV-Mazed-Younes-Latex.pdf" download class="btn-outline">PDF</a>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LIGHTBOX ZOOM MODAL FOR VISUALS ==================== -->
-  <div id="lightboxModal" class="hidden fixed inset-0 z-[1000] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-aeroSurface border border-aeroBorder rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl fade-in">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 id="lightboxTitle" class="font-display font-bold text-white text-base sm:text-lg"></h3>
-          <p class="font-mono text-[11px] text-aeroAmber">Placeholder schematic — ready to swap with cleared thesis/CFD images</p>
-        </div>
-        <button id="closeLightboxBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-aeroBg transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- VISUAL ZOOM MODAL -->
+  <div class="modal-backdrop" id="visualModal">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="visualModalTitle">Technical Figure</h3>
+        <button type="button" class="modal-close" data-close="visualModal">&times;</button>
       </div>
-      <div id="lightboxContent" class="w-full bg-aeroBg border border-aeroBorder rounded-xl p-4 telemetry-grid overflow-hidden">
-        <!-- SVG injected here -->
-      </div>
+      <div id="visualModalBody"></div>
     </div>
   </div>
 
-  <!-- Leaflet v1.9.4 JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script>
-    // ==================== PORTFOLIO DATA (STRICTLY 3 HUBS + CURRENT BASE) ====================
-    const CURRENT_BASE = {
-      id: 'mont-saint-martin',
-      city: 'Mont-Saint-Martin, France',
-      shortLabel: 'CURRENT BASE',
-      coords: [49.5414, 5.7785],
-      coordsText: '49.5414° N, 5.7785° E',
-      accent: 'emerald',
-      colorHex: '#10B981',
-      title: 'Current Base · Immediate Relocation Hub',
-      subtitle: 'EU Citizen · Zero Visa Friction (Switzerland & EU)',
-      badge: 'AVAILABLE IMMEDIATELY',
-      languages: 'French (Native), Italian (Native), English (Fluent), German & Spanish (Basic)',
-      targetRoles: 'Aerodynamics · CFD · Aerothermal · Propulsion · Wind Tunnel Testing',
-      metrics: [
-        { label: 'Work Auth', value: 'EU / CH Ready' },
-        { label: 'Relocation', value: 'Immediate' },
-        { label: 'Languages', value: 'FR · EN · IT' },
-      ],
-      overview: [
-        'Currently based in Mont-Saint-Martin, France, and ready to relocate immediately across Switzerland, France, Italy, Sweden, or the UK for high-impact aerospace, defense UAV, turbomachinery, or motorsport roles.',
-        'As an EU citizen, I require zero visa sponsorship for Switzerland or anywhere in the European Union, allowing rapid onboarding.',
-        'Fluent in French, English, and Italian (with basic German and Spanish), built through living and working across Italy, France, and Sweden.'
-      ],
-      methodology: [
-        'Target Teams: UAV & Defense Aerodynamics/Aerothermal, Formula 1 / Motorsport Aero Performance, Rocket Propulsion & Turbomachinery R&D.',
-        'Core Value: Bridging experimental fluid dynamics (2D PIV, wind tunnel instrumentation, hardware DAQ) with automated 3D RANS/DNS CFD workflows.',
-        'Direct Contact: younesmazed@gmail.com | +33 7 49 30 72 36.'
-      ],
-      visualTitle: 'European Relocation & Availability Readiness',
-      visualType: 'base'
+    // ---------------- DATA ----------------
+    const CURRENT_LOCATION = {
+      name: "Mont-Saint-Martin, France",
+      coords: [49.5419, 5.7819],
+      note: "Current Location — EU Citizen, ready to relocate immediately across Switzerland & Europe."
     };
 
     const PROJECTS = [
       {
-        id: 'siemens-energy',
-        city: 'Finspång, Sweden',
-        shortLabel: 'FINSPÅNG · SE',
+        id: "pecan-flow-control",
+        title: "Active & Passive Flow Control Study",
+        category: "CFD & Aero",
+        organization: "INSA Hauts-de-France · Pecan Partners",
+        city: "Valenciennes, France",
+        coords: [50.3571, 3.5183],
+        period: "2025",
+        sortOrder: 202506,
+        summary: "Led a 5-engineer CFD study combining passive side skirts and active air-jet injection to shift net lift into downforce without penalizing aerodynamic efficiency.",
+        overview: [
+          "Directed a five-engineer project team evaluating passive underbody sealing and active blowing strategies on a bluff-body road/aerospace reference geometry.",
+          "Investigated wake pressure recovery and shear-layer stability across baseline, passive skirt, and active jet configurations.",
+          "Delivered trade-off recommendations balancing net vertical force, drag penalty, and blowing momentum coefficient."
+        ],
+        methodology: [
+          "Steady RANS simulations in STAR-CCM+ with targeted wake refinement boxes and prism layers calibrated for wall-resolved near-wall treatment.",
+          "Systematic parametric sweeps comparing baseline geometry, side-skirt ground clearance, and active jet velocities.",
+          "Automated post-processing of pressure coefficient (Cp) distributions, wake velocity contours, and integrated force coefficients."
+        ],
+        results: [
+          "Successfully converted net positive lift into stable downforce across tested operating points.",
+          "Preserved overall aerodynamic efficiency by suppressing large-scale wake recirculation behind the trailing edge."
+        ],
+        metrics: [
+          { k: "Team Role", v: "Lead (5 Eng.)" },
+          { k: "Primary Solver", v: "STAR-CCM+" },
+          { k: "Focus", v: "Lift -> Downforce" }
+        ],
+        stack: ["STAR-CCM+", "RANS CFD", "Active Flow Control", "Wake Analysis", "Python"],
+        visualTitle: "Schematic Wake Pressure & Downforce Shift (Baseline vs. Flow Control)",
+        visualSvg: `
+          <svg viewBox="0 0 560 190" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
+            <line x1="50" y1="155" x2="520" y2="155" stroke="#111" stroke-width="1.5"/>
+            <line x1="50" y1="25" x2="50" y2="155" stroke="#111" stroke-width="1.5"/>
+            <text x="20" y="95" font-size="11" fill="#555" transform="rotate(-90 20 95)" text-anchor="middle">Cp / Downforce</text>
+            <text x="285" y="178" font-size="11" fill="#555" text-anchor="middle">Streamwise Coordinate (x / L)</text>
+            <path d="M 60 110 Q 170 60, 290 95 T 500 120" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5,5"/>
+            <path d="M 60 110 Q 170 140, 290 125 T 500 92" fill="none" stroke="#c8961e" stroke-width="3"/>
+            <rect x="355" y="24" width="150" height="44" fill="#fff" stroke="#e5e5e5" rx="4"/>
+            <line x1="365" y1="39" x2="390" y2="39" stroke="#999" stroke-width="2" stroke-dasharray="4,4"/>
+            <text x="398" y="43" font-size="10.5" fill="#555">Baseline Geometry</text>
+            <line x1="365" y1="56" x2="390" y2="56" stroke="#c8961e" stroke-width="3"/>
+            <text x="398" y="60" font-size="10.5" fill="#111" font-weight="600">Skirts + Active Jet</text>
+          </svg>`
+      },
+      {
+        id: "siemens-am-piv",
+        title: "Additively Manufactured Roughness: 2D PIV & RANS Correlation",
+        category: "Experimental",
+        organization: "Siemens Energy · Fluid Dynamics Lab",
+        city: "Finspång, Sweden",
         coords: [58.7075, 15.7736],
-        coordsText: '58.7075° N, 15.7736° E',
-        categories: ['experimental', 'cfd', 'thermal'],
-        accent: 'amber',
-        colorHex: '#F59E0B',
-        title: 'Siemens Energy · Fluid Dynamics Lab',
-        subtitle: "Master's Thesis (Apr–Oct 2026) · Wind Tunnel 2D PIV, AM Roughness & RANS/DNS Correlation",
-        badge: 'ASME GT2027 FIRST AUTHOR',
-        metrics: [
-          { label: 'Publication', value: 'ASME GT2027' },
-          { label: 'PIV Quality', value: '2× SNR / Noise Cut' },
-          { label: 'Validation', value: 'STAR-CCM+ vs DNS' },
-        ],
+        period: "Apr 2026 – Oct 2026",
+        sortOrder: 202610,
+        summary: "Master's thesis bridging closed-loop wind tunnel 2D PIV testing, upgraded test-section hardware, and STAR-CCM+ RANS vs. DNS validation — accepted for ASME Turbo Expo GT2027.",
         overview: [
-          'Completed a 6-month Master’s thesis in the Fluid Dynamics Lab at Siemens Energy (Finspång, Sweden), investigating how Additively Manufactured (AM) surface roughness governs near-wall turbulence and convective heat transfer.',
-          'Co-authored a first-author technical paper accepted for ASME Turbo Expo GT2027, directly correlating physical wind tunnel measurements with high-fidelity numerical benchmarks.',
-          'Designed, fabricated, and commissioned an upgraded closed-loop wind tunnel test section equipped for high-precision ΔT and optical velocity measurements.'
+          "Executed a full experimental and numerical campaign investigating how additively manufactured (3D-printed) surface roughness alters near-wall turbulence and convective heat transfer.",
+          "Redesigned, fabricated, and commissioned an upgraded closed-loop wind tunnel test section equipped for high-precision temperature difference (ΔT) and optical PIV measurements.",
+          "Co-authored a first-author research paper accepted for ASME Turbo Expo GT2027."
         ],
         methodology: [
-          'Experimental Setup: Operated a closed-loop wind tunnel with 2D Particle Image Velocimetry (PIV). Engineered an Arduino-based laser-camera hardware synchronization controller and tuned optics to eliminate hardware noise and double measurement signal-to-noise ratio.',
-          'CFD & Correlation: Built and ran RANS k-ω SST simulations in STAR-CCM+ with resolved boundary layers (y+ < 1) and correlated local Nusselt numbers and turbulent kinetic energy (TKE) profiles against DNS benchmarks.',
-          'Stack: STAR-CCM+, 2D PIV, Arduino DAQ, Python (NumPy/SciPy/Matplotlib), MATLAB.'
+          "Engineered an Arduino-based hardware-software synchronization rig linking high-speed camera shutters and laser pulses while refining optical alignment to cut background noise.",
+          "Simulated conjugate heat transfer and boundary-layer profiles in STAR-CCM+ using k-ω SST RANS models and benchmarked directly against experimental PIV and DNS reference data.",
+          "Built automated Python scripts for PIV velocity field post-processing, turbulent kinetic energy (TKE) extraction, and local Nusselt number correlation."
         ],
-        visualTitle: 'Boundary-Layer Velocity & Local Nusselt Correlation (2D PIV vs. RANS / DNS)',
-        visualType: 'siemens'
+        results: [
+          "Doubled PIV measurement signal quality / accuracy through hardware synchronization and optical calibration.",
+          "Quantified near-wall roughness impact on local Nusselt number and boundary-layer reattachment for AM cooling geometries.",
+          "First-author paper accepted for ASME Turbo Expo GT2027."
+        ],
+        metrics: [
+          { k: "Publication", v: "ASME GT2027 (1st)" },
+          { k: "Diagnostics", v: "2D PIV + ΔT Rig" },
+          { k: "CFD Model", v: "k-ω SST vs DNS" }
+        ],
+        stack: ["2D PIV", "Wind Tunnel Testing", "STAR-CCM+", "Arduino Sync", "Python", "Heat Transfer"],
+        visualTitle: "Near-Wall Turbulence & Heat Transfer Correlation (PIV vs. RANS / DNS)",
+        visualSvg: `
+          <svg viewBox="0 0 560 190" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
+            <line x1="55" y1="155" x2="520" y2="155" stroke="#111" stroke-width="1.5"/>
+            <line x1="55" y1="22" x2="55" y2="155" stroke="#111" stroke-width="1.5"/>
+            <text x="20" y="90" font-size="11" fill="#555" transform="rotate(-90 20 90)" text-anchor="middle">Normalized Nu / U+</text>
+            <text x="285" y="178" font-size="11" fill="#555" text-anchor="middle">Wall-Normal / Streamwise Coordinate (y+)</text>
+            <path d="M 65 145 C 120 110, 210 62, 500 38" fill="none" stroke="#111" stroke-width="2.5"/>
+            <path d="M 65 148 C 130 116, 220 74, 500 50" fill="none" stroke="#c8961e" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <circle cx="110" cy="116" r="4" fill="#c8961e" stroke="#111" stroke-width="1.2"/>
+            <circle cx="175" cy="84" r="4" fill="#c8961e" stroke="#111" stroke-width="1.2"/>
+            <circle cx="255" cy="61" r="4" fill="#c8961e" stroke="#111" stroke-width="1.2"/>
+            <circle cx="350" cy="48" r="4" fill="#c8961e" stroke="#111" stroke-width="1.2"/>
+            <circle cx="450" cy="42" r="4" fill="#c8961e" stroke="#111" stroke-width="1.2"/>
+            <rect x="345" y="94" width="160" height="52" fill="#fff" stroke="#e5e5e5" rx="4"/>
+            <circle cx="362" cy="108" r="3.5" fill="#c8961e" stroke="#111" stroke-width="1"/>
+            <text x="374" y="112" font-size="10.5" fill="#111">2D PIV Experiment</text>
+            <line x1="355" y1="124" x2="370" y2="124" stroke="#111" stroke-width="2"/>
+            <text x="374" y="128" font-size="10.5" fill="#111">DNS Reference</text>
+            <line x1="355" y1="138" x2="370" y2="138" stroke="#c8961e" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="374" y="142" font-size="10.5" fill="#555">STAR-CCM+ RANS</text>
+          </svg>`
       },
       {
-        id: 'pecan-partners',
-        city: 'Valenciennes, France',
-        shortLabel: 'VALENCIENNES · FR',
+        id: "cfd-automation-pipeline",
+        title: "Automated CFD Meshing & Parametric Pipelines",
+        category: "CFD & Aero",
+        organization: "INSA Hauts-de-France",
+        city: "Valenciennes, France",
         coords: [50.3571, 3.5183],
-        coordsText: '50.3571° N, 3.5183° E',
-        categories: ['cfd'],
-        accent: 'cyan',
-        colorHex: '#00D4FF',
-        title: 'INSA HDF × Pecan Partners',
-        subtitle: 'Team Lead (5 Engineers) · Passive Side Skirts & Active Air-Jet Flow Control',
-        badge: 'LIFT-TO-DOWNFORCE',
-        metrics: [
-          { label: 'Leadership', value: '5-Engineer Lead' },
-          { label: 'Flow Control', value: 'Passive + Active' },
-          { label: 'Aero Shift', value: 'Net Downforce' },
-        ],
+        period: "2025 – 2026",
+        sortOrder: 202602,
+        summary: "End-to-end Python and Java macro automation for OpenFOAM and STAR-CCM+ on Linux, enabling reproducible Ahmed Body and airfoil polar sweeps.",
         overview: [
-          'Led a 5-engineer aerodynamic research team in partnership with Pecan Partners to evaluate passive and active flow-control architectures on a ground-effect bluff body.',
-          'Quantified how underbody sealing via passive side skirts and wake-energizing active air-jets shift net aerodynamic lift into usable downforce while preserving drag efficiency.',
-          'Delivered a complete aerodynamic trade-off matrix comparing baseline, passive skirt, and active blowing configurations across operating Reynolds numbers.'
+          "Developed automated pre-processing, solver execution, and post-processing pipelines to eliminate manual GUI clicks during multi-point aerodynamic studies.",
+          "Validated meshes and turbulence settings against benchmark experimental datasets for the Ahmed Body wake and NACA airfoil polars.",
+          "Designed workflows to run cleanly in headless Linux environments for rapid design-space sweeps."
         ],
         methodology: [
-          'CFD Modeling: Executed 3D steady/unsteady RANS simulations in STAR-CCM+ with refined wake and underbody prism layers to capture vortex shedding and ground-effect pressure recovery.',
-          'Post-Processing: Automated Cp distributions, centerline wake velocity deficits, and Cl/Cd polar comparisons using Python and Java macros.',
-          'Stack: STAR-CCM+, Python, Java Macros, CATIA, Aerodynamic Wake Analysis.'
+          "Java macros in STAR-CCM+ and Python orchestration scripts for OpenFOAM dictionary manipulation and batch execution.",
+          "Automated convergence checks on residuals and force coefficients (CL, CD) before generating standardized Matplotlib comparison plots.",
+          "Grid independence and y+ verification scripts ensuring consistent near-wall resolution across sweep points."
         ],
-        visualTitle: 'Flow-Control Comparison: Baseline vs. Passive Skirts vs. Active Air-Jet (Cl / Cd)',
-        visualType: 'pecan'
-      },
-      {
-        id: 'insa-cfd-automation',
-        city: 'Valenciennes, France',
-        shortLabel: 'VALENCIENNES · FR',
-        coords: [50.3571, 3.5183],
-        coordsText: '50.3571° N, 3.5183° E',
-        categories: ['cfd'],
-        accent: 'cyan',
-        colorHex: '#00D4FF',
-        title: 'INSA Hauts-de-France · CFD Automation',
-        subtitle: 'M.Eng. Honors (17.4/20 GPA) · Automated OpenFOAM & STAR-CCM+ Parametric Pipelines',
-        badge: 'PYTHON / OPENFOAM',
+        results: [
+          "Significantly reduced setup and post-processing turnaround time across multi-angle and multi-geometry sweeps.",
+          "Reproducible, version-controlled simulation templates ready for aerodynamic database generation."
+        ],
         metrics: [
-          { label: 'Academic', value: '17.4/20 M.Eng.' },
-          { label: 'Automation', value: 'Python + Java' },
-          { label: 'Benchmarks', value: 'Ahmed & NACA' },
+          { k: "Solvers", v: "OpenFOAM / STAR" },
+          { k: "Scripting", v: "Python & Java" },
+          { k: "OS Environment", v: "Linux CLI" }
         ],
-        overview: [
-          'Graduated with Honors (GPA 17.4/20) in Mechanical & Energy Engineering from INSA Hauts-de-France, specializing in computational fluid dynamics, turbulence modeling, and automated design iteration.',
-          'Built end-to-end Linux-based parametric CFD pipelines to sweep angles of attack, slant angles, and boundary conditions without manual GUI intervention.',
-          'Validated numerical workflows against classic aerodynamic benchmarks including the Ahmed Body wake structure and NACA airfoil lift/drag polars.'
-        ],
-        methodology: [
-          'Automation Architecture: Developed Python and Java macro scripts to programmatically update meshes, launch OpenFOAM (simpleFoam) and STAR-CCM+ batch runs, monitor residual convergence, and export publication-grade plots.',
-          'Thermal & Energy Modeling: Modeled battery thermal-energy behavior in MATLAB alongside fluid-thermal multiphysics coursework.',
-          'Stack: OpenFOAM, STAR-CCM+, Python (NumPy, Pandas, Matplotlib), Java Macros, MATLAB, Linux.'
-        ],
-        visualTitle: 'Automated NACA Airfoil Polar Sweep (OpenFOAM Batch Pipeline)',
-        visualType: 'automation'
+        stack: ["OpenFOAM", "STAR-CCM+", "Python", "Java Macros", "Linux", "ParaView"],
+        visualTitle: "Headless Automated CFD Workflow Architecture",
+        visualSvg: `
+          <svg viewBox="0 0 560 170" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
+            <rect x="24" y="55" width="105" height="58" rx="5" fill="#111"/>
+            <text x="76" y="81" font-size="11" fill="#e0ad26" font-weight="700" text-anchor="middle">1. Param Input</text>
+            <text x="76" y="97" font-size="9.5" fill="#ccc" text-anchor="middle">AoA · Mesh · BC</text>
+
+            <line x1="129" y1="84" x2="156" y2="84" stroke="#111" stroke-width="2"/>
+            <polygon points="156,79 164,84 156,89" fill="#111"/>
+
+            <rect x="166" y="55" width="112" height="58" rx="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+            <text x="222" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">2. Python / Java</text>
+            <text x="222" y="97" font-size="9.5" fill="#666" text-anchor="middle">Auto Mesh + Setup</text>
+
+            <line x1="278" y1="84" x2="305" y2="84" stroke="#111" stroke-width="2"/>
+            <polygon points="305,79 313,84 305,89" fill="#111"/>
+
+            <rect x="315" y="55" width="105" height="58" rx="5" fill="#fff" stroke="#c8961e" stroke-width="2"/>
+            <text x="367" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">3. CFD Solver</text>
+            <text x="367" y="97" font-size="9.5" fill="#666" text-anchor="middle">OpenFOAM / STAR</text>
+
+            <line x1="420" y1="84" x2="447" y2="84" stroke="#111" stroke-width="2"/>
+            <polygon points="447,79 455,84 447,89" fill="#111"/>
+
+            <rect x="457" y="55" width="82" height="58" rx="5" fill="#fbf6e8" stroke="#c8961e" stroke-width="1.8"/>
+            <text x="498" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">4. Plots</text>
+            <text x="498" y="97" font-size="9.5" fill="#705107" text-anchor="middle">CL · CD · Cp</text>
+          </svg>`
       },
       {
-        id: 'pisa-formula-thermal',
-        city: 'Pisa, Italy',
-        shortLabel: 'PISA · IT',
+        id: "fsae-eteam-pisa",
+        title: "Formula Student Aerodynamics & Prototype Build",
+        category: "Motorsport",
+        organization: "E-Team Squadra Corse · University of Pisa",
+        city: "Pisa, Italy",
         coords: [43.7228, 10.4017],
-        coordsText: '43.7228° N, 10.4017° E',
-        categories: ['thermal', 'experimental'],
-        accent: 'amber',
-        colorHex: '#F59E0B',
-        title: 'University of Pisa & E-Team Pisa Formula Student',
-        subtitle: '1D ASYST Thermal-Hydraulic Loops & Formula Student Aero Prototyping',
-        badge: 'FORMULA STUDENT · 1D THERMAL',
-        metrics: [
-          { label: '1D Modeling', value: 'ASYST Loops' },
-          { label: 'Thermal Fix', value: 'HX Wall Redesign' },
-          { label: 'Motorsport', value: 'E-Team Aero' },
-        ],
+        period: "2024 – 2025",
+        sortOrder: 202411,
+        summary: "Hands-on motorsport aerodynamic component design, CAD integration, and workshop prototype assembly for Formula Student electric competition.",
         overview: [
-          'Combined hands-on Formula Student motorsport aerodynamics with 1D thermal-hydraulic system modeling during an engineering research internship at the University of Pisa.',
-          'With E-Team Pisa (Formula Student), worked directly in the workshop designing aerodynamic components and assembling physical race-car prototypes.',
-          'In the thermal-hydraulic lab, built and validated 1D open- and closed-loop cooling models in ASYST across multiple working coolants.'
+          "Contributed to the E-Team Pisa Formula Student aerodynamics group bridging CAD packaging and physical race-car hardware.",
+          "Designed aerodynamic sub-components under strict FSAE technical regulations and packaging constraints.",
+          "Worked directly in the team workshop on prototype manufacturing, fitting, and full-vehicle assembly."
         ],
         methodology: [
-          'Thermal Stability Resolution: Diagnosed transient thermal-hydraulic oscillations in closed-loop heat exchangers and resolved stability margins by redesigning heat exchanger wall thickness.',
-          'Motorsport Hardware: Designed aero sub-assemblies in CAD (CATIA/SolidWorks) and supported physical composite/prototype integration with the mechanical team.',
-          'Stack: ASYST 1D, CATIA, SolidWorks, Workshop Prototyping, Heat Transfer & Fluid Systems.'
+          "3D CAD modeling and assembly verification in CATIA / SolidWorks ensuring clean mechanical mounting and rapid pit-lane serviceability.",
+          "Iterative coordination with chassis and mechanical sub-teams to align aerodynamic mounting points with structural loads.",
+          "Hands-on fabrication and physical fit-check iterations on the competition vehicle."
         ],
-        visualTitle: '1D Closed-Loop Thermal Stability: Baseline vs. Redesigned Heat Exchanger Wall',
-        visualType: 'pisa'
+        results: [
+          "Delivered competition-ready aerodynamic hardware integrated cleanly onto the Formula Student prototype.",
+          "Built strong practical intuition for design-for-manufacturing (DFM) in fast-paced motorsport environments."
+        ],
+        metrics: [
+          { k: "Category", v: "Formula Student" },
+          { k: "CAD Stack", v: "CATIA / SolidWorks" },
+          { k: "Focus", v: "Aero & Workshop" }
+        ],
+        stack: ["CATIA", "SolidWorks", "Formula Student", "Prototype Fabrication", "DFM"],
+        visualTitle: "Formula Student Aerodynamic Package & Workshop Integration",
+        visualSvg: `
+          <svg viewBox="0 0 560 175" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
+            <path d="M 75 125 L 140 120 L 200 95 L 320 92 L 420 112 L 460 112 L 460 128 L 75 128 Z" fill="#111"/>
+            <path d="M 45 128 L 105 120 L 105 130 L 45 130 Z" fill="#c8961e"/>
+            <path d="M 435 52 L 505 42 L 505 72 L 442 78 Z" fill="#c8961e"/>
+            <line x1="452" y1="76" x2="445" y2="112" stroke="#111" stroke-width="3"/>
+            <circle cx="155" cy="128" r="22" fill="#333" stroke="#111" stroke-width="4"/>
+            <circle cx="155" cy="128" r="9" fill="#e0ad26"/>
+            <circle cx="400" cy="128" r="22" fill="#333" stroke="#111" stroke-width="4"/>
+            <circle cx="400" cy="128" r="9" fill="#e0ad26"/>
+            <path d="M 35 90 Q 190 55, 420 45" fill="none" stroke="#c8961e" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <text x="280" y="28" font-size="11" fill="#555" text-anchor="middle">Front Wing · Undertray · Rear Wing Packaging</text>
+          </svg>`
+      },
+      {
+        id: "pisa-1d-thermal",
+        title: "Thermal-Hydraulic 1D Cooling Loop Validation",
+        category: "Thermal",
+        organization: "University of Pisa · Energy Engineering",
+        city: "Pisa, Italy",
+        coords: [43.7228, 10.4017],
+        period: "2024",
+        sortOrder: 202406,
+        summary: "Built and validated 1D open- and closed-loop thermal-fluid models in ASYST across multiple coolants, eliminating thermal instability through heat exchanger redesign.",
+        overview: [
+          "Modeled transient and steady-state 1D thermal-hydraulic loops to evaluate heat rejection, pressure drops, and system stability.",
+          "Simulated multiple coolant properties across open-loop and closed-loop architectures.",
+          "Identified root causes of thermal oscillations and engineered a hardware-level wall-thickness modification."
+        ],
+        methodology: [
+          "System-level 1D thermal-fluid discretization in ASYST coupling convective heat transfer, wall conduction, and loop hydraulics.",
+          "Sensitivity analysis on heat exchanger wall thickness, coolant flow rate, and thermal boundary conditions.",
+          "MATLAB post-processing for transient temperature margins and pressure-drop verification."
+        ],
+        results: [
+          "Resolved thermal-hydraulic loop instabilities by optimizing heat exchanger wall thickness.",
+          "Validated safe operating envelopes across multiple working fluids."
+        ],
+        metrics: [
+          { k: "Modeling Tool", v: "ASYST (1D)" },
+          { k: "Domain", v: "Thermal-Fluids" },
+          { k: "Outcome", v: "Stability Restored" }
+        ],
+        stack: ["ASYST 1D", "Heat Exchangers", "Thermal-Hydraulics", "MATLAB", "Heat Transfer"],
+        visualTitle: "1D Closed-Loop Thermal Stability Response (Before vs. Redesign)",
+        visualSvg: `
+          <svg viewBox="0 0 560 185" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
+            <line x1="55" y1="150" x2="520" y2="150" stroke="#111" stroke-width="1.5"/>
+            <line x1="55" y1="25" x2="55" y2="150" stroke="#111" stroke-width="1.5"/>
+            <text x="20" y="90" font-size="11" fill="#555" transform="rotate(-90 20 90)" text-anchor="middle">Outlet Temp (T)</text>
+            <text x="285" y="173" font-size="11" fill="#555" text-anchor="middle">Transient Time (s)</text>
+            <path d="M 60 110 Q 110 38, 160 120 T 260 115 T 360 118 T 480 112" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="4,4"/>
+            <path d="M 60 110 Q 120 78, 190 82 L 500 82" fill="none" stroke="#c8961e" stroke-width="3"/>
+            <rect x="335" y="25" width="175" height="44" fill="#fff" stroke="#e5e5e5" rx="4"/>
+            <line x1="346" y1="40" x2="370" y2="40" stroke="#999" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="378" y="44" font-size="10.5" fill="#555">Initial Oscillatory Loop</text>
+            <line x1="346" y1="56" x2="370" y2="56" stroke="#c8961e" stroke-width="3"/>
+            <text x="378" y="60" font-size="10.5" fill="#111" font-weight="600">Redesigned HX Wall</text>
+          </svg>`
       }
     ];
 
-    // ==================== GLOBAL STATE ====================
-    let map;
-    const markersById = {};
-    let activeFilter = 'all';
-    let activeItemId = null;
-    let activeTab = 'overview';
+    // ---------------- STATE ----------------
+    let activeCategory = "All";
+    let sortMode = "alpha";
+    let selectedProjectId = "siemens-am-piv";
 
-    // Europe overview default center/zoom showing Sweden, France, Italy cleanly
-    const EUROPE_CENTER = [51.2, 9.5];
-    const EUROPE_ZOOM = 5;
+    // ---------------- INIT MAP (CLEAN LIGHT EDITORIAL STYLE) ----------------
+    const map = L.map("map", {
+      zoomControl: true,
+      scrollWheelZoom: true
+    }).setView([51.5, 10.5], 5);
 
-    // ==================== INITIALIZE LEAFLET MAP ====================
-    function initMap() {
-      map = L.map('europeMap', {
-        center: EUROPE_CENTER,
-        zoom: EUROPE_ZOOM,
-        zoomControl: true,
-        minZoom: 4,
-        maxZoom: 14,
-      });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: "abcd",
+      maxZoom: 18
+    }).addTo(map);
 
-      // Keyless OpenStreetMap tiles styled dark via CSS filter on .leaflet-tile-pane
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
-        maxZoom: 18,
-      }).addTo(map);
+    // Subtle route lines connecting engineering hubs
+    const routeCoords = [
+      [43.7228, 10.4017], // Pisa
+      [50.3571, 3.5183],  // Valenciennes
+      [58.7075, 15.7736], // Finspang
+      [49.5419, 5.7819]   // Mont-Saint-Martin
+    ];
 
-      // Subtle dashed flight-path polylines from Current Base (Mont-Saint-Martin) to the 3 hubs
-      const hubTargets = [
-        { coords: [58.7075, 15.7736], color: '#F59E0B' }, // Finspång
-        { coords: [50.3571, 3.5183], color: '#00D4FF' },  // Valenciennes
-        { coords: [43.7228, 10.4017], color: '#F59E0B' }, // Pisa
-      ];
+    L.polyline(routeCoords, {
+      color: "#c8961e",
+      weight: 2,
+      opacity: 0.55,
+      dashArray: "6, 8"
+    }).addTo(map);
 
-      hubTargets.forEach((hub) => {
-        L.polyline([CURRENT_BASE.coords, hub.coords], {
-          color: hub.color,
-          weight: 1.5,
-          opacity: 0.45,
-          dashArray: '5, 7',
-        }).addTo(map);
-      });
+    // Current Location Marker
+    const currentMarker = L.marker(CURRENT_LOCATION.coords, {
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="pin-current"></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      })
+    }).addTo(map);
 
-      // Helper to create custom pulsing DivIcon
-      function createCustomIcon(colorHex, labelText, isBase = false) {
-        const html = `
-          <div class="marker-wrapper" data-color="${colorHex}">
-            <div class="marker-ring" style="background: ${colorHex};"></div>
-            <div class="marker-core" style="background: ${colorHex}; box-shadow: 0 0 12px ${colorHex};"></div>
-            <div class="marker-label" style="border-color: ${isBase ? '#10B981' : '#1E293B'}; color: ${isBase ? '#10B981' : '#F8FAFC'};">
-              ${labelText}
-            </div>
-          </div>
-        `;
-        return L.divIcon({
-          className: 'custom-aero-marker',
-          html,
+    currentMarker.bindPopup(`
+      <div class="popup-city">${CURRENT_LOCATION.name}</div>
+      <div class="popup-sub">${CURRENT_LOCATION.note}</div>
+    `);
+
+    // Group project markers by city so clicking a city pin selects a project there
+    const cityGroups = [
+      { city: "Finspång, Sweden", coords: [58.7075, 15.7736], defaultProjectId: "siemens-am-piv", sub: "Siemens Energy · Master's Thesis (2D PIV & RANS)" },
+      { city: "Valenciennes, France", coords: [50.3571, 3.5183], defaultProjectId: "pecan-flow-control", sub: "INSA HDF · Flow Control & CFD Automation" },
+      { city: "Pisa, Italy", coords: [43.7228, 10.4017], defaultProjectId: "fsae-eteam-pisa", sub: "University of Pisa & E-Team Formula Student" }
+    ];
+
+    const cityMarkers = {};
+
+    cityGroups.forEach(group => {
+      const marker = L.marker(group.coords, {
+        icon: L.divIcon({
+          className: "",
+          html: `<div class="pin-project" data-city="${group.city}"></div>`,
           iconSize: [24, 24],
-          iconAnchor: [12, 12],
-        });
-      }
-
-      // Add Current Base Marker (Mont-Saint-Martin)
-      const baseMarker = L.marker(CURRENT_BASE.coords, {
-        icon: createCustomIcon(CURRENT_BASE.colorHex, CURRENT_BASE.shortLabel, true),
-        zIndexOffset: 500,
+          iconAnchor: [12, 12]
+        })
       }).addTo(map);
-      baseMarker.on('click', () => selectItem(CURRENT_BASE.id));
-      markersById[CURRENT_BASE.id] = baseMarker;
 
-      // Add 3 unique city markers (Valenciennes links to Pecan Partners first, both Valenciennes cards share pin)
-      const uniqueHubs = [
-        { id: 'siemens-energy', coords: [58.7075, 15.7736], color: '#F59E0B', label: 'FINSPÅNG · SE' },
-        { id: 'pecan-partners', coords: [50.3571, 3.5183], color: '#00D4FF', label: 'VALENCIENNES · FR' },
-        { id: 'pisa-formula-thermal', coords: [43.7228, 10.4017], color: '#F59E0B', label: 'PISA · IT' },
-      ];
+      marker.bindPopup(`
+        <div class="popup-city">${group.city}</div>
+        <div class="popup-sub">${group.sub}</div>
+      `);
 
-      uniqueHubs.forEach((hub) => {
-        const m = L.marker(hub.coords, {
-          icon: createCustomIcon(hub.color, hub.label, false),
-          zIndexOffset: 400,
-        }).addTo(map);
-        m.on('click', () => selectItem(hub.id));
-        markersById[hub.id] = m;
-      });
-      // Map second Valenciennes project to same pin
-      markersById['insa-cfd-automation'] = markersById['pecan-partners'];
-    }
-
-    // ==================== RENDER PROJECT CARDS ====================
-    function renderCards() {
-      const container = document.getElementById('cardsContainer');
-      container.innerHTML = '';
-
-      const filteredProjects = PROJECTS.filter((p) =>
-        activeFilter === 'all' ? true : p.categories.includes(activeFilter)
-      );
-
-      filteredProjects.forEach((proj) => {
-        const isCyan = proj.accent === 'cyan';
-        const badgeClasses = isCyan
-          ? 'bg-aeroCyan/15 text-aeroCyan border border-aeroCyan/35'
-          : 'bg-aeroAmber/15 text-aeroAmber border border-aeroAmber/35';
-        const hoverBorder = isCyan ? 'hover:border-aeroCyan/60' : 'hover:border-aeroAmber/60';
-        const activeRing = activeItemId === proj.id
-          ? (isCyan ? 'border-aeroCyan bg-aeroSurfaceHover' : 'border-aeroAmber bg-aeroSurfaceHover')
-          : 'border-aeroBorder bg-aeroSurface';
-
-        const card = document.createElement('article');
-        card.className = `rounded-xl p-3.5 border ${activeRing} ${hoverBorder} cursor-pointer transition-all duration-200 group`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-mono text-[11px] text-slate-400 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full" style="background:${proj.colorHex};"></span>
-              ${proj.city}
-            </span>
-            <span class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold ${badgeClasses}">
-              ${proj.badge}
-            </span>
-          </div>
-          <h3 class="font-display font-semibold text-sm sm:text-[15px] text-white group-hover:text-aeroCyan transition-colors">
-            ${proj.title}
-          </h3>
-          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-            ${proj.subtitle}
-          </p>
-          <div class="mt-2.5 pt-2.5 border-t border-aeroBorder/70 flex items-center justify-between">
-            <span class="font-mono text-[10px] text-slate-500">${proj.coordsText}</span>
-            <span class="font-mono text-[11px] text-aeroCyan inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              Inspect Dossier &rarr;
-            </span>
-          </div>
-        `;
-        card.addEventListener('click', () => selectItem(proj.id));
-        container.appendChild(card);
+      marker.on("click", () => {
+        activeCategory = "All";
+        syncFilterButtons();
+        selectProject(group.defaultProjectId, true);
       });
 
-      // Always show compact Current Base / Relocation Card at bottom
-      const baseCard = document.createElement('article');
-      const baseActive = activeItemId === CURRENT_BASE.id
-        ? 'border-aeroEmerald bg-aeroEmerald/10'
-        : 'border-aeroEmerald/35 bg-aeroEmerald/5 hover:border-aeroEmerald/70';
-      baseCard.className = `rounded-xl p-3.5 border ${baseActive} cursor-pointer transition-all duration-200`;
-      baseCard.innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="font-mono text-[11px] text-aeroEmerald flex items-center gap-1.5 font-semibold">
-            <span class="w-2 h-2 rounded-full bg-aeroEmerald animate-pulse"></span>
-            ${CURRENT_BASE.city}
-          </span>
-          <span class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-aeroEmerald/15 text-aeroEmerald border border-aeroEmerald/40">
-            ${CURRENT_BASE.badge}
-          </span>
-        </div>
-        <h3 class="font-display font-semibold text-sm text-white">
-          ${CURRENT_BASE.title}
-        </h3>
-        <p class="text-[11px] text-slate-300 mt-1">
-          EU Citizen (No Visa Req. CH/EU) · Languages: FR, EN, IT (Basic DE/ES)
-        </p>
-        <p class="font-mono text-[10px] text-slate-400 mt-1">
-          Open to: Aerodynamics · CFD · Aerothermal · Propulsion
-        </p>
-      `;
-      baseCard.addEventListener('click', () => selectItem(CURRENT_BASE.id));
-      container.appendChild(baseCard);
-    }
-
-    // ==================== SELECT ITEM & FLY MAP ====================
-    function getItemById(id) {
-      if (id === CURRENT_BASE.id) return CURRENT_BASE;
-      return PROJECTS.find((p) => p.id === id) || null;
-    }
-
-    function selectItem(id) {
-      const item = getItemById(id);
-      if (!item) return;
-
-      activeItemId = id;
-      activeTab = 'overview';
-
-      // Smoothly fly map to location
-      map.flyTo(item.coords, 8, {
-        duration: 1.1,
-        easeLinearity: 0.25,
-      });
-
-      // Update Telemetry HUD
-      document.getElementById('hudLocation').textContent = item.city;
-      document.getElementById('hudCoords').textContent = `LAT ${item.coords[0].toFixed(4)}° N · LON ${item.coords[1].toFixed(4)}° E`;
-
-      // Highlight active marker
-      document.querySelectorAll('.marker-wrapper').forEach((el) => el.classList.remove('active'));
-      const activeMarker = markersById[id];
-      if (activeMarker && activeMarker.getElement()) {
-        const wrapper = activeMarker.getElement().querySelector('.marker-wrapper');
-        if (wrapper) wrapper.classList.add('active');
-      }
-
-      // Open Detail View in Right Pane
-      renderDetailView(item);
-      document.getElementById('projectListView').classList.add('hidden');
-      document.getElementById('projectDetailView').classList.remove('hidden');
-      document.getElementById('projectDetailView').classList.add('flex');
-    }
-
-    // ==================== RENDER DETAIL VIEW ====================
-    function renderDetailView(item) {
-      document.getElementById('detailCoords').textContent = item.coordsText;
-      document.getElementById('detailCity').textContent = item.city;
-      document.getElementById('detailTitle').textContent = item.title;
-      document.getElementById('detailSubtitle').textContent = item.subtitle;
-
-      const badgeEl = document.getElementById('detailBadge');
-      badgeEl.textContent = item.badge;
-      if (item.accent === 'cyan') {
-        badgeEl.className = 'px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-aeroCyan/15 text-aeroCyan border border-aeroCyan/35';
-      } else if (item.accent === 'amber') {
-        badgeEl.className = 'px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-aeroAmber/15 text-aeroAmber border border-aeroAmber/35';
-      } else {
-        badgeEl.className = 'px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-aeroEmerald/15 text-aeroEmerald border border-aeroEmerald/35';
-      }
-
-      // Metric Stat Boxes
-      const metricsEl = document.getElementById('detailMetrics');
-      metricsEl.innerHTML = item.metrics.map((m) => `
-        <div class="rounded-lg bg-aeroBg border border-aeroBorder p-2.5">
-          <div class="font-mono text-[10px] uppercase text-slate-400">${m.label}</div>
-          <div class="font-display font-semibold text-xs sm:text-sm text-white mt-0.5 truncate">${m.value}</div>
-        </div>
-      `).join('');
-
-      updateDetailTabs(item);
-    }
-
-    function updateDetailTabs(item) {
-      document.querySelectorAll('.detail-tab-btn').forEach((btn) => {
-        const isSelected = btn.dataset.tab === activeTab;
-        if (isSelected) {
-          btn.className = 'detail-tab-btn flex-1 py-1.5 px-2 rounded-lg font-mono text-[11px] font-semibold bg-aeroCyan/15 text-aeroCyan border border-aeroCyan/40 transition-colors';
-        } else {
-          btn.className = 'detail-tab-btn flex-1 py-1.5 px-2 rounded-lg font-mono text-[11px] font-semibold bg-aeroBg text-slate-400 border border-aeroBorder hover:text-slate-200 transition-colors';
-        }
-      });
-
-      const contentEl = document.getElementById('detailTabContent');
-
-      if (activeTab === 'overview') {
-        contentEl.innerHTML = `
-          <div class="space-y-3 fade-in">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">Mission &amp; Technical Context</h3>
-            ${item.overview.map((p) => `
-              <div class="p-3 rounded-xl bg-aeroSurface border border-aeroBorder text-xs sm:text-sm text-slate-200 leading-relaxed">
-                ${p}
-              </div>
-            `).join('')}
-          </div>
-        `;
-      } else if (activeTab === 'methodology') {
-        contentEl.innerHTML = `
-          <div class="space-y-3 fade-in">
-            <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">Engineering Methodology &amp; Tools</h3>
-            ${item.methodology.map((p) => `
-              <div class="p-3 rounded-xl bg-aeroSurface border border-aeroBorder text-xs sm:text-sm text-slate-200 leading-relaxed">
-                ${p}
-              </div>
-            `).join('')}
-          </div>
-        `;
-      } else if (activeTab === 'results') {
-        const svgMarkup = generateEngineeringSVG(item.visualType);
-        contentEl.innerHTML = `
-          <div class="space-y-3 fade-in">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h3 class="font-mono text-xs uppercase tracking-wider text-slate-400">${item.visualTitle}</h3>
-              <button id="zoomVisualBtn" type="button" class="font-mono text-[11px] text-aeroCyan hover:underline inline-flex items-center gap-1">
-                <span>Click to Zoom</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                </svg>
-              </button>
-            </div>
-
-            <div id="visualPreviewBox" class="rounded-xl bg-aeroBg border border-aeroBorder p-3 telemetry-grid cursor-zoom-in hover:border-aeroCyan/50 transition-colors">
-              ${svgMarkup}
-            </div>
-
-            <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-aeroAmber/10 border border-aeroAmber/30 text-aeroAmber font-mono text-[10px]">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Placeholder schematic — ready to swap with cleared thesis/CFD images</span>
-            </div>
-          </div>
-        `;
-
-        const openZoom = () => openLightbox(item.visualTitle, svgMarkup);
-        document.getElementById('visualPreviewBox').addEventListener('click', openZoom);
-        document.getElementById('zoomVisualBtn').addEventListener('click', openZoom);
-      }
-    }
-
-    // ==================== ENGINEERING SVG VISUALIZATIONS ====================
-    function generateEngineeringSVG(type) {
-      if (type === 'siemens') {
-        return `
-          <svg viewBox="0 0 520 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Axes -->
-            <line x1="55" y1="220" x2="485" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <line x1="55" y1="25" x2="55" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <!-- Axis Labels -->
-            <text x="270" y="248" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Dimensionless Wall Distance y+ (log scale)</text>
-            <text x="18" y="125" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" transform="rotate(-90 18 125)">U+ / Local Nu Correlation</text>
-            <!-- DNS Benchmark Curve -->
-            <path d="M 60 205 Q 140 165, 220 120 T 465 52" fill="none" stroke="#10B981" stroke-width="2.5"/>
-            <!-- STAR-CCM+ RANS k-omega SST Curve -->
-            <path d="M 60 205 Q 145 170, 225 128 T 465 60" fill="none" stroke="#00D4FF" stroke-width="2" stroke-dasharray="6,4"/>
-            <!-- 2D PIV Experimental Data Points -->
-            <g fill="#F59E0B">
-              <circle cx="95" cy="188" r="3.5"/><circle cx="135" cy="166" r="3.5"/><circle cx="180" cy="140" r="3.5"/>
-              <circle cx="230" cy="116" r="3.5"/><circle cx="290" cy="92" r="3.5"/><circle cx="355" cy="72" r="3.5"/>
-              <circle cx="425" cy="58" r="3.5"/>
-            </g>
-            <!-- Legend -->
-            <rect x="295" y="135" width="178" height="72" rx="6" fill="#11161F" stroke="#1E293B"/>
-            <circle cx="312" cy="153" r="3.5" fill="#F59E0B"/>
-            <text x="324" y="157" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">2D PIV Wind Tunnel</text>
-            <line x1="305" y1="173" x2="320" y2="173" stroke="#10B981" stroke-width="2.5"/>
-            <text x="324" y="177" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">DNS Benchmark</text>
-            <line x1="305" y1="193" x2="320" y2="193" stroke="#00D4FF" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="324" y="197" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">STAR-CCM+ RANS SST</text>
-          </svg>
-        `;
-      }
-
-      if (type === 'pecan') {
-        return `
-          <svg viewBox="0 0 520 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-            <line x1="60" y1="145" x2="480" y2="145" stroke="#475569" stroke-width="1.5"/>
-            <line x1="60" y1="25" x2="60" y2="230" stroke="#475569" stroke-width="1.5"/>
-            <text x="270" y="250" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Aerodynamic Configuration (Lift-to-Downforce Shift)</text>
-            <text x="20" y="130" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" transform="rotate(-90 20 130)">Cl (+Lift / -Downforce)</text>
-            <!-- Baseline (+Lift) -->
-            <rect x="105" y="95" width="70" height="50" rx="4" fill="#EF4444" fill-opacity="0.75"/>
-            <text x="140" y="87" fill="#FCA5A5" font-family="JetBrains Mono" font-size="10" text-anchor="middle">+0.18 (Lift)</text>
-            <text x="140" y="232" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Baseline</text>
-            <!-- Passive Side Skirts -->
-            <rect x="235" y="145" width="70" height="48" rx="4" fill="#F59E0B" fill-opacity="0.8"/>
-            <text x="270" y="207" fill="#FDE68A" font-family="JetBrains Mono" font-size="10" text-anchor="middle">-0.22 (DF)</text>
-            <text x="270" y="232" fill="#CBD5E1" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Passive Skirts</text>
-            <!-- Active Air-Jet + Skirts -->
-            <rect x="365" y="145" width="70" height="72" rx="4" fill="#00D4FF" fill-opacity="0.85"/>
-            <text x="400" y="229" fill="#67E8F9" font-family="JetBrains Mono" font-size="10" text-anchor="middle">-0.38 (Active DF)</text>
-            <text x="400" y="136" fill="#00D4FF" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Active Air-Jet</text>
-          </svg>
-        `;
-      }
-
-      if (type === 'automation') {
-        return `
-          <svg viewBox="0 0 520 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-            <line x1="55" y1="220" x2="485" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <line x1="55" y1="25" x2="55" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <text x="270" y="248" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Angle of Attack α (deg) — Automated OpenFOAM Sweep</text>
-            <text x="18" y="125" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" transform="rotate(-90 18 125)">Cl / Cd Polar</text>
-            <!-- Cl curve -->
-            <path d="M 75 205 L 180 140 L 300 72 Q 365 42, 415 58 L 460 105" fill="none" stroke="#00D4FF" stroke-width="2.5"/>
-            <!-- Cd curve -->
-            <path d="M 75 212 Q 240 208, 355 182 T 460 118" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5,4"/>
-            <!-- Sweep nodes -->
-            <g fill="#00D4FF">
-              <circle cx="75" cy="205" r="3"/><circle cx="145" cy="162" r="3"/><circle cx="220" cy="117" r="3"/>
-              <circle cx="300" cy="72" r="3"/><circle cx="370" cy="49" r="3"/><circle cx="415" cy="58" r="3"/>
-            </g>
-            <rect x="75" y="34" width="180" height="52" rx="6" fill="#11161F" stroke="#1E293B"/>
-            <line x1="88" y1="52" x2="106" y2="52" stroke="#00D4FF" stroke-width="2.5"/>
-            <text x="114" y="56" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">Lift Coeff Cl (Python)</text>
-            <line x1="88" y1="72" x2="106" y2="72" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="114" y="76" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">Drag Coeff Cd × 10</text>
-          </svg>
-        `;
-      }
-
-      if (type === 'pisa') {
-        return `
-          <svg viewBox="0 0 520 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-            <line x1="55" y1="220" x2="485" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <line x1="55" y1="25" x2="55" y2="220" stroke="#475569" stroke-width="1.5"/>
-            <text x="270" y="248" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Transient Time t (s) — 1D ASYST Thermal Loop</text>
-            <text x="18" y="125" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" transform="rotate(-90 18 125)">Coolant ΔT Stability</text>
-            <!-- Unstable oscillating baseline -->
-            <path d="M 65 130 Q 90 60, 115 130 T 165 130 T 215 130 T 265 130 T 315 130 T 365 130 T 415 130 T 465 130" fill="none" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5,4"/>
-            <!-- Stabilized redesigned HX wall -->
-            <path d="M 65 130 Q 115 100, 165 122 T 265 128 L 465 128" fill="none" stroke="#10B981" stroke-width="2.6"/>
-            <rect x="270" y="34" width="205" height="52" rx="6" fill="#11161F" stroke="#1E293B"/>
-            <line x1="282" y1="52" x2="300" y2="52" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="308" y="56" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">Baseline HX (Instability)</text>
-            <line x1="282" y1="72" x2="300" y2="72" stroke="#10B981" stroke-width="2.5"/>
-            <text x="308" y="76" fill="#E2E8F0" font-family="JetBrains Mono" font-size="10">Redesigned Wall (Stable)</text>
-          </svg>
-        `;
-      }
-
-      // Current Base visual
-      return `
-        <svg viewBox="0 0 520 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="20" width="480" height="180" rx="10" fill="#11161F" stroke="#10B981" stroke-opacity="0.4"/>
-          <text x="260" y="70" fill="#10B981" font-family="JetBrains Mono" font-size="13" font-weight="bold" text-anchor="middle">STATUS: READY FOR IMMEDIATE RELOCATION</text>
-          <text x="260" y="105" fill="#F8FAFC" font-family="Space Grotesk" font-size="16" font-weight="bold" text-anchor="middle">Switzerland · France · Italy · Sweden · UK</text>
-          <text x="260" y="138" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="middle">EU Citizen (Zero Visa Friction CH/EU) · FR / EN / IT</text>
-          <text x="260" y="168" fill="#00D4FF" font-family="JetBrains Mono" font-size="11" text-anchor="middle">younesmazed@gmail.com  |  +33 7 49 30 72 36</text>
-        </svg>
-      `;
-    }
-
-    // ==================== UI EVENT HANDLERS ====================
-    function resetEuropeView() {
-      activeItemId = null;
-      map.flyTo(EUROPE_CENTER, EUROPE_ZOOM, { duration: 1.0 });
-      document.getElementById('hudLocation').textContent = 'Europe Overview';
-      document.getElementById('hudCoords').textContent = 'LAT 51.2000° N · LON 9.5000° E';
-      document.querySelectorAll('.marker-wrapper').forEach((el) => el.classList.remove('active'));
-      document.getElementById('projectDetailView').classList.add('hidden');
-      document.getElementById('projectDetailView').classList.remove('flex');
-      document.getElementById('projectListView').classList.remove('hidden');
-      renderCards();
-    }
-
-    function openLightbox(title, svgMarkup) {
-      document.getElementById('lightboxTitle').textContent = title;
-      document.getElementById('lightboxContent').innerHTML = svgMarkup;
-      document.getElementById('lightboxModal').classList.remove('hidden');
-    }
-
-    function bindEvents() {
-      // Filter pills
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          document.querySelectorAll('.filter-btn').forEach((b) => {
-            if (b.dataset.filter === activeFilter) {
-              b.className = 'filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroCyan/15 text-aeroCyan border border-aeroCyan/40 transition-colors';
-            } else {
-              b.className = 'filter-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-aeroSurface text-slate-400 border border-aeroBorder hover:text-slate-200 transition-colors';
-            }
-          });
-          renderCards();
-        });
-      });
-
-      // Detail tabs
-      document.querySelectorAll('.detail-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          const item = getItemById(activeItemId);
-          if (item) updateDetailTabs(item);
-        });
-      });
-
-      // Back & Reset buttons
-      document.getElementById('backToListBtn').addEventListener('click', resetEuropeView);
-      document.getElementById('resetViewBtn').addEventListener('click', resetEuropeView);
-
-      // CV Modal
-      const cvModal = document.getElementById('cvModal');
-      document.getElementById('openCvModalBtn').addEventListener('click', () => cvModal.classList.remove('hidden'));
-      document.getElementById('closeCvModalBtn').addEventListener('click', () => cvModal.classList.add('hidden'));
-      cvModal.addEventListener('click', (e) => {
-        if (e.target === cvModal) cvModal.classList.add('hidden');
-      });
-
-      // Lightbox Modal
-      const lightboxModal = document.getElementById('lightboxModal');
-      document.getElementById('closeLightboxBtn').addEventListener('click', () => lightboxModal.classList.add('hidden'));
-      lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
-      });
-    }
-
-    // ==================== BOOTSTRAP ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      initMap();
-      renderCards();
-      bindEvents();
+      cityMarkers[group.city] = marker;
     });
+
+    function updateMapFocus(coords, label, cityToHighlight) {
+      map.flyTo(coords, 7, { duration: 0.9 });
+      document.getElementById("mapFocusLabel").textContent = label;
+      document.getElementById("mapCoords").textContent = `${coords[0].toFixed(2)}° N, ${coords[1].toFixed(2)}° E`;
+
+      document.querySelectorAll(".pin-project").forEach(el => {
+        el.classList.toggle("selected", el.dataset.city === cityToHighlight);
+      });
+
+      if (cityToHighlight && cityMarkers[cityToHighlight]) {
+        cityMarkers[cityToHighlight].openPopup();
+      }
+    }
+
+    // ---------------- RENDER PROJECTS ----------------
+    function getFilteredSortedProjects() {
+      let list = activeCategory === "All"
+        ? [...PROJECTS]
+        : PROJECTS.filter(p => p.category === activeCategory);
+
+      if (sortMode === "alpha") {
+        list.sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        list.sort((a, b) => b.sortOrder - a.sortOrder);
+      }
+      return list;
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projectList");
+      const items = getFilteredSortedProjects();
+      document.getElementById("projectCount").textContent = `${items.length} project${items.length === 1 ? "" : "s"}`;
+
+      container.innerHTML = items.map(p => {
+        const isActive = p.id === selectedProjectId;
+        return `
+          <article class="project-card ${isActive ? "active" : ""}" data-id="${p.id}">
+            <div class="card-header" onclick="selectProject('${p.id}', false)">
+              <div>
+                <div class="card-top-meta">
+                  <span class="cat-tag">${p.category}</span>
+                  <span class="card-location">${p.city} &middot; ${p.period}</span>
+                </div>
+                <h3 class="card-title">${p.title}</h3>
+                <div class="card-org">${p.organization}</div>
+                <p class="card-summary">${p.summary}</p>
+              </div>
+              <span class="card-chevron">${isActive ? "Open" : "View"}</span>
+            </div>
+
+            <div class="card-details">
+              <div class="detail-tabs">
+                <button type="button" class="detail-tab active" onclick="switchTab(event, '${p.id}', 'overview')">Overview</button>
+                <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'method')">Methodology &amp; Stack</button>
+                <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'results')">Results &amp; Visuals</button>
+              </div>
+
+              <div class="tab-pane active" data-pane="${p.id}-overview">
+                <ul class="detail-list">
+                  ${p.overview.map(item => `<li>${item}</li>`).join("")}
+                </ul>
+                <div class="metrics-grid">
+                  ${p.metrics.map(m => `
+                    <div class="metric-item">
+                      <div class="metric-k">${m.k}</div>
+                      <div class="metric-v">${m.v}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="tab-pane" data-pane="${p.id}-method">
+                <ul class="detail-list">
+                  ${p.methodology.map(item => `<li>${item}</li>`).join("")}
+                </ul>
+                <div class="stack-tags">
+                  ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
+                </div>
+              </div>
+
+              <div class="tab-pane" data-pane="${p.id}-results">
+                <ul class="detail-list">
+                  ${p.results.map(item => `<li>${item}</li>`).join("")}
+                </ul>
+                <div class="visual-box" onclick="openVisualModal('${p.id}')">
+                  ${p.visualSvg}
+                  <div class="visual-caption">
+                    <span>${p.visualTitle}</span>
+                    <span style="color: var(--gold); font-weight: 600;">Click to enlarge</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectProject(id, scrollIntoView) {
+      selectedProjectId = id;
+      const proj = PROJECTS.find(p => p.id === id);
+      renderProjects();
+
+      if (proj) {
+        updateMapFocus(proj.coords, `${proj.city} — ${proj.title}`, proj.city);
+      }
+
+      if (scrollIntoView) {
+        const card = document.querySelector(`.project-card[data-id="${id}"]`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function switchTab(event, projectId, tabName) {
+      event.stopPropagation();
+      const card = document.querySelector(`.project-card[data-id="${projectId}"]`);
+      if (!card) return;
+      card.querySelectorAll(".detail-tab").forEach(btn => btn.classList.remove("active"));
+      event.currentTarget.classList.add("active");
+      card.querySelectorAll(".tab-pane").forEach(pane => {
+        pane.classList.toggle("active", pane.dataset.pane === `${projectId}-${tabName}`);
+      });
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCategory);
+      });
+    }
+
+    // ---------------- EVENTS ----------------
+    document.getElementById("filterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      syncFilterButtons();
+      const filtered = getFilteredSortedProjects();
+      if (filtered.length && !filtered.some(p => p.id === selectedProjectId)) {
+        selectedProjectId = filtered[0].id;
+      }
+      renderProjects();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById("focusLocationBtn").addEventListener("click", () => {
+      updateMapFocus(CURRENT_LOCATION.coords, `Current Location — ${CURRENT_LOCATION.name}`, null);
+      currentMarker.openPopup();
+    });
+
+    document.getElementById("resetMapBtn").addEventListener("click", () => {
+      map.flyTo([51.5, 10.5], 5, { duration: 0.8 });
+      map.closePopup();
+      document.querySelectorAll(".pin-project").forEach(el => el.classList.remove("selected"));
+      document.getElementById("mapFocusLabel").textContent = "Europe Overview · Click any project or pin";
+      document.getElementById("mapCoords").textContent = "51.50° N, 10.50° E";
+    });
+
+    // ---------------- MODALS ----------------
+    document.getElementById("openCvBtn").addEventListener("click", () => {
+      document.getElementById("cvModal").classList.add("open");
+    });
+
+    function openVisualModal(projectId) {
+      const proj = PROJECTS.find(p => p.id === projectId);
+      if (!proj) return;
+      document.getElementById("visualModalTitle").textContent = proj.visualTitle;
+      document.getElementById("visualModalBody").innerHTML = proj.visualSvg;
+      document.getElementById("visualModal").classList.add("open");
+    }
+
+    document.querySelectorAll(".modal-close").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // Initial render
+    renderProjects();
+    setTimeout(() => {
+      const first = PROJECTS.find(p => p.id === selectedProjectId);
+      if (first) {
+        document.querySelectorAll(".pin-project").forEach(el => {
+          el.classList.toggle("selected", el.dataset.city === first.city);
+        });
+      }
+    }, 200);
   </script>
 </body>
 </html>
