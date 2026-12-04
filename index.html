@@ -1561,6 +1561,12 @@
           "Flow-Based Nusselt Prediction (4): Evaluated an analytical model predicting Nu purely from isothermal TKE and fluid mechanics; it tracked smooth-wall heat transfer within ±10% of Gnielinski, but overpredicted dense rough plates because solid spheres visually obstruct the camera below crest height (y < Rz), hiding trapped fluid and thermal shielding.",
           "PIV Wake Topology & Flow Regimes (5): Captured three distinct near-wall regimes on the Rz = 3.0 mm series as density increases—active wake separation and vortex shedding at peak turbulence (As/At ≈ 0.24), steady trapped recirculation shielding the base wall (As/At ≈ 0.55), and crest-level skimming flow at maximum packing (As/At ≈ 0.69)."
         ],
+        metrics: [
+          { k: "Publication", v: "ASME GT2027 (1st)" },
+          { k: "Experimental Rig", v: "2D PIV · Re 12.5k–25k" },
+          { k: "Analysis & Validation", v: "PIVlab · MATLAB · DNS" }
+        ],
+        stack: ["2D PIV", "Wind Tunnel Testing", "PIVlab", "MATLAB", "Arduino Sync", "Heat Transfer"],
         visuals: [
           {
             title: "1. Upscaled Surrogate Plates (Rz & As/At)",
@@ -2240,7 +2246,6 @@
       }
     });
 
-
     // ---------------- SMART TOPBAR (HIDE ON SCROLL DOWN, SHOW ON SCROLL UP) ----------------
     const topbarEl = document.querySelector(".topbar");
     let lastScrollY = window.scrollY;
@@ -2256,7 +2261,7 @@
       }
       lastScrollY = currentY;
     }, { passive: true });
-    
+
     // Initial render
     renderProjects();
     renderSoftware();
