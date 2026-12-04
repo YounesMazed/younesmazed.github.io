@@ -639,10 +639,24 @@
 
     .detail-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
       margin-bottom: 14px;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 10px 0 5px;
+    }
+
+    .mini-label:first-child {
+      margin-top: 0;
     }
 
     .detail-tab {
@@ -1561,56 +1575,92 @@
       },
       {
         id: "cfd-automation-pipeline",
-        title: "Automated CFD Meshing & Parametric Pipelines",
+        title: "Minor CFD Projects",
         category: "CFD & Aero",
         organization: "INSA Hauts-de-France",
         city: "Valenciennes, France",
         coords: [50.3571, 3.5183],
-        period: "2025 – 2026",
+        period: "2024 – 2026",
         sortOrder: 202602,
-        summary: "End-to-end Python and Java macro automation for OpenFOAM and STAR-CCM+ on Linux, enabling reproducible Ahmed Body and airfoil polar sweeps.",
-        overview: [
-          "Developed automated pre-processing, solver execution, and post-processing pipelines to eliminate manual GUI clicks during multi-point aerodynamic studies.",
-          "Validated meshes and turbulence settings against benchmark experimental datasets for the Ahmed Body wake and NACA airfoil polars.",
-          "Designed workflows to run cleanly in headless Linux environments for rapid design-space sweeps."
-        ],
-        methodology: [
-          "Java macros in STAR-CCM+ and Python orchestration scripts for OpenFOAM dictionary manipulation and batch execution.",
-          "Automated convergence checks on residuals and force coefficients (CL, CD) before generating standardized Matplotlib comparison plots.",
-          "Grid independence and y+ verification scripts ensuring consistent near-wall resolution across sweep points."
-        ],
-        results: [
-          "Significantly reduced setup and post-processing turnaround time across multi-angle and multi-geometry sweeps.",
-          "Reproducible, version-controlled simulation templates ready for aerodynamic database generation."
-        ],
-        metrics: [
-          { k: "Solvers", v: "OpenFOAM / STAR" },
-          { k: "Scripting", v: "Python & Java" },
-          { k: "OS Environment", v: "Linux CLI" }
-        ],
-        stack: ["OpenFOAM", "STAR-CCM+", "Python", "Java Macros", "Linux", "ParaView"],
-        visualTitle: "Headless Automated CFD Workflow Architecture",
-        visualSvg: `
-          <svg viewBox="0 0 560 170" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
-            <rect x="24" y="55" width="105" height="58" rx="5" fill="#111"/>
-            <text x="76" y="81" font-size="11" fill="#e0ad26" font-weight="700" text-anchor="middle">1. Param Input</text>
-            <text x="76" y="97" font-size="9.5" fill="#ccc" text-anchor="middle">AoA · Mesh · BC</text>
-            <line x1="129" y1="84" x2="156" y2="84" stroke="#111" stroke-width="2"/>
-            <polygon points="156,79 164,84 156,89" fill="#111"/>
-            <rect x="166" y="55" width="112" height="58" rx="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
-            <text x="222" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">2. Python / Java</text>
-            <text x="222" y="97" font-size="9.5" fill="#666" text-anchor="middle">Auto Mesh + Setup</text>
-            <line x1="278" y1="84" x2="305" y2="84" stroke="#111" stroke-width="2"/>
-            <polygon points="305,79 313,84 305,89" fill="#111"/>
-            <rect x="315" y="55" width="105" height="58" rx="5" fill="#fff" stroke="#c8961e" stroke-width="2"/>
-            <text x="367" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">3. CFD Solver</text>
-            <text x="367" y="97" font-size="9.5" fill="#666" text-anchor="middle">OpenFOAM / STAR</text>
-            <line x1="420" y1="84" x2="447" y2="84" stroke="#111" stroke-width="2"/>
-            <polygon points="447,79 455,84 447,89" fill="#111"/>
-            <rect x="457" y="55" width="82" height="58" rx="5" fill="#fbf6e8" stroke="#c8961e" stroke-width="1.8"/>
-            <text x="498" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">4. Plots</text>
-            <text x="498" y="97" font-size="9.5" fill="#705107" text-anchor="middle">CL · CD · Cp</text>
-          </svg>`
+        summary: "Collection of five focused CFD studies covering bluff-body wakes, Java macro automation, supersonic missile aerodynamics, passive step-flow control, and OpenFOAM airfoil validation.",
+        stack: ["STAR-CCM+", "OpenFOAM", "Java Macros", "Linux", "ParaView"],
+        miniProjects: [
+          {
+            tabLabel: "1. Ahmed Body",
+            objectives: [
+              "Build a validated external aerodynamics CFD setup for the benchmark Ahmed Body (rear slant wake and drag prediction).",
+              "Assess mesh refinement around the rear slant and compare turbulence model predictions against reference experimental drag data."
+            ],
+            results: [
+              "Accurately captured the rear-slant separation zone, C-pillar longitudinal vortices, and wake recirculation bubble.",
+              "Matched reference drag coefficient trends and established a reliable baseline mesh strategy for bluff-body studies."
+            ],
+            visuals: [
+              { title: "1. Mesh & Wake Refinement", src: "minor-ahmed-1.png", alt: "Ahmed Body computational mesh and wake refinement" },
+              { title: "2. Velocity & Wake Field", src: "minor-ahmed-2.png", alt: "Ahmed Body velocity contour and rear wake structures" }
+            ]
+          },
+          {
+            tabLabel: "2. Macro Automation",
+            objectives: [
+              "Parametrize the Ahmed Body setup and automate the full STAR-CCM+ workflow using Java macros.",
+              "Eliminate manual GUI steps across geometry updates, remeshing, solver execution, and automated post-processing exports."
+            ],
+            results: [
+              "Built a repeatable end-to-end macro pipeline capable of running multi-configuration sweeps unattended.",
+              "Cut setup and post-processing turnaround time while ensuring identical mesh and solver settings across every run."
+            ],
+            visuals: [
+              { title: "1. Automated Macro Workflow", src: "minor-macro-1.png", alt: "Java macro automation pipeline and parametrization setup" },
+              { title: "2. Parametric Sweep Output", src: "minor-macro-2.png", alt: "Automated Ahmed Body parametric sweep results" }
+            ]
+          },
+          {
+            tabLabel: "3. Kinzhal Missile",
+            objectives: [
+              "Model high-speed compressible external flow around a Kinzhal missile geometry to analyze shock structures and aerodynamic loads.",
+              "Evaluate bow-shock standoff, pressure distribution, and drag behavior across high-speed flight conditions."
+            ],
+            results: [
+              "Resolved attached/detached shock waves, expansion fans, and high-pressure stagnation zones along the nose cone and fins.",
+              "Extracted axial and normal force coefficients along with Mach number and static pressure fields."
+            ],
+            visuals: [
+              { title: "1. Geometry & Mesh Setup", src: "minor-kinzhal-1.png", alt: "Kinzhal missile CFD mesh and domain" },
+              { title: "2. Mach & Shock Structure", src: "minor-kinzhal-2.png", alt: "Kinzhal missile Mach contour and shock waves" }
+            ]
+          },
+          {
+            tabLabel: "4. Backward-Facing Step",
+            objectives: [
+              "Investigate turbulent flow separation and reattachment downstream of a backward-facing step.",
+              "Implement and test passive flow-control modifications to alter the recirculation zone and reduce reattachment length."
+            ],
+            results: [
+              "Characterized the baseline shear layer, primary recirculation bubble, and reattachment point.",
+              "Demonstrated how passive geometric control energized the near-wall shear layer and shortened the separated wake region."
+            ],
+            visuals: [
+              { title: "1. Baseline Recirculation Zone", src: "minor-step-1.png", alt: "Backward-facing step baseline flow separation" },
+              { title: "2. Passive Control Comparison", src: "minor-step-2.png", alt: "Backward-facing step flow field with passive control" }
+            ]
+          },
+          {
+            tabLabel: "5. OpenFOAM NACA",
+            objectives: [
+              "Learn the Linux command-line OpenFOAM workflow from scratch using a canonical NACA airfoil case.",
+              "Configure mesh generation, boundary conditions, turbulence dictionaries, and force-coefficient monitoring without a GUI."
+            ],
+            results: [
+              "Successfully ran converged OpenFOAM simulations and extracted lift/drag polars and surface pressure distributions.",
+              "Built a clean, reproducible OpenFOAM case template for future Linux-based CFD and ParaView post-processing."
+            ],
+            visuals: [
+              { title: "1. OpenFOAM Mesh & Domain", src: "minor-openfoam-1.png", alt: "NACA airfoil mesh generated for OpenFOAM" },
+              { title: "2. Velocity & Pressure Field", src: "minor-openfoam-2.png", alt: "OpenFOAM NACA airfoil velocity and pressure contours in ParaView" }
+            ]
+          }
+        ]
       },
       {
         id: "fsae-eteam-pisa",
@@ -1800,7 +1850,7 @@
 
     const cityGroups = [
       { city: "Finspång, Sweden", coords: [58.7075, 15.7736], defaultProjectId: "siemens-am-piv", sub: "Siemens Energy · Wind Tunnel 2D PIV & Heat Transfer" },
-      { city: "Valenciennes, France", coords: [50.3571, 3.5183], defaultProjectId: "pecan-flow-control", sub: "INSA HDF · Flow Control & CFD Automation" },
+      { city: "Valenciennes, France", coords: [50.3571, 3.5183], defaultProjectId: "pecan-flow-control", sub: "INSA HDF · Flow Control & Minor CFD Projects" },
       { city: "Pisa, Italy", coords: [43.7228, 10.4017], defaultProjectId: "fsae-eteam-pisa", sub: "University of Pisa & E-Team Formula Student" }
     ];
 
@@ -1911,6 +1961,40 @@
                   <div class="stack-tags">
                     ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
                   </div>
+                </div>
+              ` : p.miniProjects ? `
+                <div class="detail-tabs">
+                  ${p.miniProjects.map((mp, sIdx) => `
+                    <button type="button" class="detail-tab ${sIdx === 0 ? "active" : ""}" onclick="switchTab(event, '${p.id}', 'sub-${sIdx}')">${mp.tabLabel}</button>
+                  `).join("")}
+                </div>
+
+                ${p.miniProjects.map((mp, sIdx) => `
+                  <div class="tab-pane ${sIdx === 0 ? "active" : ""}" data-pane="${p.id}-sub-${sIdx}">
+                    <div class="mini-label">Objectives</div>
+                    <ul class="detail-list">
+                      ${mp.objectives.map(item => `<li>${item}</li>`).join("")}
+                    </ul>
+                    <div class="mini-label">Results</div>
+                    <ul class="detail-list">
+                      ${mp.results.map(item => `<li>${item}</li>`).join("")}
+                    </ul>
+                    <div class="visual-grid">
+                      ${mp.visuals.map((v, vIdx) => `
+                        <div class="visual-box" onclick="openVisualModal('${p.id}', ${vIdx}, ${sIdx})">
+                          <img src="${v.src}" alt="${v.alt}" style="width:100%; height:150px; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
+                          <div class="visual-caption">
+                            <span>${v.title}</span>
+                            <span style="color: var(--gold); font-weight: 600; flex-shrink:0; margin-left:8px;">Zoom</span>
+                          </div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+
+                <div class="stack-tags" style="margin-top: 14px;">
+                  ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
                 </div>
               ` : `
                 <div class="detail-tabs">
@@ -2145,10 +2229,14 @@
       document.getElementById("cvModal").classList.add("open");
     });
 
-    function openVisualModal(projectId, visualIndex = null) {
+    function openVisualModal(projectId, visualIndex = null, subIndex = null) {
       const proj = PROJECTS.find(p => p.id === projectId);
       if (!proj) return;
-      if (visualIndex !== null && proj.visuals && proj.visuals[visualIndex]) {
+      if (subIndex !== null && proj.miniProjects && proj.miniProjects[subIndex] && proj.miniProjects[subIndex].visuals[visualIndex]) {
+        const v = proj.miniProjects[subIndex].visuals[visualIndex];
+        document.getElementById("visualModalTitle").textContent = `${proj.miniProjects[subIndex].tabLabel} — ${v.title}`;
+        document.getElementById("visualModalBody").innerHTML = `<img src="${v.src}" alt="${v.alt}" style="width:100%; height:auto; display:block; border-radius:4px;" />`;
+      } else if (visualIndex !== null && proj.visuals && proj.visuals[visualIndex]) {
         const v = proj.visuals[visualIndex];
         document.getElementById("visualModalTitle").textContent = v.title;
         document.getElementById("visualModalBody").innerHTML = `<img src="${v.src}" alt="${v.alt}" style="width:100%; height:auto; display:block; border-radius:4px;" />`;
