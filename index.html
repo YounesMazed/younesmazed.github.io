@@ -1112,7 +1112,7 @@
     const PROJECTS = [
       {
         id: "pecan-flow-control",
-        title: "GT2030 Aerodynamic Optimization: Passive & Active Flow Control",
+        title: "Aerodynamic Optimization: Passive & Active Flow Control",
         category: "CFD & Aero",
         organization: "INSA Hauts-de-France · Pecan Partners",
         city: "Valenciennes, France",
@@ -1121,7 +1121,7 @@
         sortOrder: 202602,
         summary: "External aerodynamic optimization of a 2030 Gran Turismo concept car for Pecan Partners, aimed at reducing drag (Cd) and lift (Cl) by integrating passive and active flow-control devices.",
         overview: [
-          "Project Lead & Head of Simulation for a 6-engineer team—allocating technical tasks, tracking project milestones, and directing the CFD validation strategy.",
+          "Project Lead & Head of Simulation for a 5-engineer team allocating technical tasks, tracking project milestones, and directing the CFD validation strategy.",
           "Proposed and structured the passive aerodynamic campaign, combining a parametric side-skirt study (varying width and thickness) with rear wheel covers to seal underbody and wheel-arch flows.",
           "Conceived an active flow-control alternative to preserve exterior styling appeal for customers: replacing the solid rear wheel cover with a series of air injectors creating an 'air wall' that replicates the sealing function of a physical fairing."
         ],
@@ -1136,9 +1136,9 @@
           "Critical CFD Takeaway: Diagnosed that steady-state stationary wheels under-predict real wheel-cavity vortex shedding, causing wheel covers to register mostly as added wetted area—identifying MRF/sliding-mesh wheel rotation as the next fidelity upgrade."
         ],
         metrics: [
-          { k: "Aero Targets", v: "Cd < 0.25 · Cl < 0" },
-          { k: "Flow Regime", v: "Re 1.1e7 · y+ ≈ 1" },
-          { k: "Solver & Scope", v: "LES / RANS · 11 Runs" }
+          { k: "Aero Goal", v: "Reducing Cd & Cl" },
+          { k: "Turbulence Model", v: "LES & k-ε Realizable" },
+          { k: "Simulation Matrix", v: "11 Flow-Control Cases" }
         ],
         stack: ["External Aerodynamics", "STAR-CCM+", "CATIA V5", "Passive & Active Flow Control", "Team Leadership", "LES & RANS"],
         visualTitle: "Rear Wheel-Arch Velocity LIC Field: Reference vs. Active Air-Jet Control (40 & 120 m/s)",
