@@ -72,6 +72,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .topbar.hidden {
+      transform: translateY(-100%);
     }
 
     .brand {
@@ -2240,6 +2245,23 @@
       }
     });
 
+
+    // ---------------- SMART TOPBAR (HIDE ON SCROLL DOWN, SHOW ON SCROLL UP) ----------------
+    const topbarEl = document.querySelector(".topbar");
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      if (currentY <= 80) {
+        topbarEl.classList.remove("hidden");
+      } else if (currentY > lastScrollY + 6) {
+        topbarEl.classList.add("hidden");
+      } else if (currentY < lastScrollY - 6) {
+        topbarEl.classList.remove("hidden");
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+    
     // Initial render
     renderProjects();
     renderSoftware();
