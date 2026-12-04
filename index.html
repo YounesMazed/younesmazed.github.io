@@ -730,6 +730,18 @@
       border-color: var(--ink-black);
     }
 
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .visual-grid .visual-box {
+      margin-top: 0;
+      padding: 8px;
+    }
+
     .visual-caption {
       display: flex;
       justify-content: space-between;
@@ -915,6 +927,9 @@
       .profile-left {
         flex-direction: column;
         align-items: flex-start;
+      }
+      .visual-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1131,9 +1146,9 @@
           "Enforced strict variable isolation by substituting modified CATIA / STAR-CCM+ geometries into the identical reference mesh and solver setup, adding local volumetric controls around the skirts and rear wheel arches."
         ],
         results: [
-          "Passive Side Skirts (7 cm width × 5–15 mm thickness): Flipped baseline lift (Cl = +0.0304) into net downforce down to Cl = -0.0422 (ΔCl = -0.073), with the 7 cm × 15 mm configuration limiting the drag penalty to +2.0% (Cd = 0.2782) by minimizing flank recirculation.",
-          "Active 'Air Wall' Fairing (25 continuous square injectors at 40 m/s): Inverted lift into downforce (Cl = -0.020) with a smaller drag penalty (+4.15%, Cd = 0.284) than a solid short rear wheel cover (Cl = +0.0136, +5.25% Cd), whereas 120 m/s over-energized the wake (+11.5% Cd).",
-          "Critical CFD Takeaway: Diagnosed that steady-state stationary wheels under-predict real wheel-cavity vortex shedding, causing wheel covers to register mostly as added wetted area—identifying MRF/sliding-mesh wheel rotation as the next fidelity upgrade."
+          "Passive Side Skirts (Parametric Study): Across all tested geometries, the 7 cm × 15 mm configuration delivered the strongest aerodynamic balance—inverting baseline lift (Cl = +0.0304) into net downforce (Cl = -0.0422, ΔCl = -0.073). Drag increased slightly by +2.0% (Cd = 0.2782), an expected aerodynamic penalty driven by the added frontal/wetted surface area and localized flank recirculation vortices induced behind the skirt edges.",
+          "Active 'Air Wall' Jets (40 vs. 120 m/s): Because the baseline body had already been drag-optimized in prior iterations and sat near its practical Cd floor, the active rear-arch injector array targeted mitigating the added passive drag while preserving styling. At 40 m/s, the air wall generated net downforce (Cl = -0.020) with a lower drag penalty (+4.15%, Cd = 0.284) than a solid rear wheel cover (+5.25% Cd), whereas 120 m/s over-energized the wheel-arch wake (+11.5% Cd).",
+          "Conclusion: All Pecan Partners technical specifications were successfully met—achieving net negative lift (downforce) without compromising the 2030 Gran Turismo exterior styling constraints, and delivering validated passive and active flow-control concepts."
         ],
         metrics: [
           { k: "Aero Goal", v: "Reducing Cd & Cl" },
@@ -1141,14 +1156,32 @@
           { k: "Simulation Matrix", v: "11 Flow-Control Cases" }
         ],
         stack: ["External Aerodynamics", "STAR-CCM+", "CATIA V5", "Passive & Active Flow Control", "Team Leadership", "LES & RANS"],
-        visualTitle: "Rear Wheel-Arch Velocity LIC Field: Reference vs. Active Air-Jet Control (40 & 120 m/s)",
-        visualSvg: `
-          <img src="pecan-results.png" alt="GT2030 Active Flow Control CFD Velocity Contours" style="width:100%; height:auto; display:block; border-radius:4px;" />
-        `
+        visuals: [
+          {
+            title: "1. Side-Skirt Parametric Matrix",
+            src: "pecan-skirts-matrix.png",
+            alt: "All tested GT2030 side-skirt geometries"
+          },
+          {
+            title: "2. Side-Skirt Flank Recirculation (CFD)",
+            src: "pecan-skirts-cfd.png",
+            alt: "CFD visualization of flank recirculation induced by side skirts"
+          },
+          {
+            title: "3. Active Air-Jet Injector Placement",
+            src: "pecan-jets-setup.png",
+            alt: "Rear wheel-arch air injector locations"
+          },
+          {
+            title: "4. Active Jets CFD: 40 m/s vs. 120 m/s",
+            src: "pecan-jets-cfd.png",
+            alt: "CFD velocity field of active air jets at 40 m/s and 120 m/s"
+          }
+        ]
       },
       {
         id: "siemens-am-piv",
-        title: "Additively Manufactured Roughness: 2D PIV & Heat Transfer analysis",
+        title: "Additively Manufactured Roughness: 2D PIV & Heat Transfer Analysis",
         category: "Experimental",
         organization: "Siemens Energy · Fluid Dynamics Lab",
         city: "Finspång, Sweden",
@@ -1374,7 +1407,7 @@
       [50.3571, 3.5183],  // Valenciennes
       [58.7075, 15.7736], // Finspang
       [49.5419, 5.7819],  // Mont-Saint-Martin / Longwy
-      [50.3571, 3.5183]   // Valenciennes 
+      [50.3571, 3.5183]   // Valenciennes
     ];
 
     L.polyline(routeCoords, {
@@ -1516,13 +1549,27 @@
                 <ul class="detail-list">
                   ${p.results.map(item => `<li>${item}</li>`).join("")}
                 </ul>
-                <div class="visual-box" onclick="openVisualModal('${p.id}')">
-                  ${p.visualSvg}
-                  <div class="visual-caption">
-                    <span>${p.visualTitle}</span>
-                    <span style="color: var(--gold); font-weight: 600;">Click to enlarge</span>
+                ${p.visuals ? `
+                  <div class="visual-grid">
+                    ${p.visuals.map((v, idx) => `
+                      <div class="visual-box" onclick="openVisualModal('${p.id}', ${idx})">
+                        <img src="${v.src}" alt="${v.alt}" style="width:100%; height:150px; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
+                        <div class="visual-caption">
+                          <span>${v.title}</span>
+                          <span style="color: var(--gold); font-weight: 600; flex-shrink:0; margin-left:8px;">Zoom</span>
+                        </div>
+                      </div>
+                    `).join("")}
                   </div>
-                </div>
+                ` : `
+                  <div class="visual-box" onclick="openVisualModal('${p.id}')">
+                    ${p.visualSvg}
+                    <div class="visual-caption">
+                      <span>${p.visualTitle}</span>
+                      <span style="color: var(--gold); font-weight: 600;">Click to enlarge</span>
+                    </div>
+                  </div>
+                `}
               </div>
             </div>
           </article>
@@ -1598,11 +1645,17 @@
       document.getElementById("cvModal").classList.add("open");
     });
 
-    function openVisualModal(projectId) {
+    function openVisualModal(projectId, visualIndex = null) {
       const proj = PROJECTS.find(p => p.id === projectId);
       if (!proj) return;
-      document.getElementById("visualModalTitle").textContent = proj.visualTitle;
-      document.getElementById("visualModalBody").innerHTML = proj.visualSvg;
+      if (visualIndex !== null && proj.visuals && proj.visuals[visualIndex]) {
+        const v = proj.visuals[visualIndex];
+        document.getElementById("visualModalTitle").textContent = v.title;
+        document.getElementById("visualModalBody").innerHTML = `<img src="${v.src}" alt="${v.alt}" style="width:100%; height:auto; display:block; border-radius:4px;" />`;
+      } else {
+        document.getElementById("visualModalTitle").textContent = proj.visualTitle;
+        document.getElementById("visualModalBody").innerHTML = proj.visualSvg;
+      }
       document.getElementById("visualModal").classList.add("open");
     }
 
