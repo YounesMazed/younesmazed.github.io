@@ -1521,18 +1521,19 @@
       },
       {
         id: "siemens-am-piv",
-        title: "Additively Manufactured Roughness: 2D PIV & Heat Transfer Analysis",
+        title: "Wind Tunnel 2D PIV: Near-Wall TKE & Convective Heat Transfer",
         category: "Experimental",
         organization: "Siemens Energy · Fluid Dynamics Lab",
         city: "Finspång, Sweden",
         coords: [58.7075, 15.7736],
         period: "Apr 2026 – Oct 2026",
         sortOrder: 202610,
-        summary: "Master's thesis bridging closed-loop wind tunnel 2D PIV testing, upgraded test-section hardware, and STAR-CCM+ RANS vs. DNS validation — accepted for ASME Turbo Expo GT2027.",
+        summary: "Master's thesis characterizing Laser Powder Bed Fusion (LPBF) additive manufacturing surface roughness through experimental flow-behavior analysis—using upscaled, idealized surrogate plates designed to replicate internal turbomachinery cooling channels (ASME Turbo Expo GT2027).",
         overview: [
-          "Executed a full experimental and numerical campaign investigating how additively manufactured (3D-printed) surface roughness alters near-wall turbulence and convective heat transfer.",
-          "Redesigned, fabricated, and commissioned an upgraded closed-loop wind tunnel test section equipped for high-precision temperature difference (ΔT) and optical PIV measurements.",
-          "Co-authored a first-author research paper accepted for ASME Turbo Expo GT2027."
+          "Solely and autonomously responsible for operating, maintaining, and managing the closed-loop wind tunnel and 2D Particle Image Velocimetry (PIV) experimental rig at the Siemens Energy Fluid Dynamics Laboratory.",
+          "Rig Calibration & Sensitivity Campaign: Executed a full hardware-and-software optimization phase—diagnosing optical misalignments, refining camera/laser alignment, tuning aperture, laser power, seeding density, Arduino synchronization, and PIVlab/MATLAB settings to maximize measurement reliability before production testing.",
+          "Parametric Roughness Testing & TKE–Heat Transfer Coupling: Acquired and processed the full dataset of upscaled spherical surrogate plates (varying roughness height Rz and planar solidity As/At, plus an upscaled Inconel 939 benchmark) across Re = 12,500–25,000 to isolate how near-wall Turbulent Kinetic Energy (TKE2D) and skimming-flow transitions drive convective heat transfer.",
+          "Flow-Based Heat Transfer Prediction: Developed and evaluated an analytical and empirical framework to predict convective heat transfer (Nusselt number) directly from isothermal room-temperature flow-behavior data, validating smooth-wall accuracy while diagnosing optical-occlusion limits in dense roughness."
         ],
         methodology: [
           "Engineered an Arduino-based hardware-software synchronization rig linking high-speed camera shutters and laser pulses while refining optical alignment to cut background noise.",
@@ -1845,7 +1846,7 @@
 
     // Group project markers by city so clicking a city pin selects a project there
     const cityGroups = [
-      { city: "Finspång, Sweden", coords: [58.7075, 15.7736], defaultProjectId: "siemens-am-piv", sub: "Siemens Energy · Master's Thesis (2D PIV & RANS)" },
+      { city: "Finspång, Sweden", coords: [58.7075, 15.7736], defaultProjectId: "siemens-am-piv", sub: "Siemens Energy · Wind Tunnel 2D PIV & Heat Transfer" },
       { city: "Valenciennes, France", coords: [50.3571, 3.5183], defaultProjectId: "pecan-flow-control", sub: "INSA HDF · Flow Control & CFD Automation" },
       { city: "Pisa, Italy", coords: [43.7228, 10.4017], defaultProjectId: "fsae-eteam-pisa", sub: "University of Pisa & E-Team Formula Student" }
     ];
