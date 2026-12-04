@@ -1536,9 +1536,9 @@
           "Flow-Based Heat Transfer Prediction: Developed and evaluated an analytical and empirical framework to predict convective heat transfer (Nusselt number) directly from isothermal room-temperature flow-behavior data, validating smooth-wall accuracy while diagnosing optical-occlusion limits in dense roughness."
         ],
         methodology: [
-          "Engineered an Arduino-based hardware-software synchronization rig linking high-speed camera shutters and laser pulses while refining optical alignment to cut background noise.",
-          "Simulated conjugate heat transfer and boundary-layer profiles in STAR-CCM+ using k-ω SST RANS models and benchmarked directly against experimental PIV and DNS reference data.",
-          "Built automated Python scripts for PIV velocity field post-processing, turbulent kinetic energy (TKE) extraction, and local Nusselt number correlation."
+          "Tested upscaled spherical roughness plates (height Rz from 1.5 to 6.0 mm and density As/At from 0.02 to 0.69, plus an Inconel 939 replica) in a closed-loop wind tunnel across Re = 12,500–25,000, using a dual-pulse 532 nm laser, a Chronos 2.1 HD camera, and an Arduino Uno R4 to synchronize laser pulses and camera exposures.",
+          "Corrected optical misalignments with mechanical shims and a rail ruler, then ran a sensitivity campaign to fix the best settings (f/16 aperture, 60% laser power, 1 s seeding). Recorded 500 image pairs per case and processed them in PIVlab using geometric masking, background subtraction, and 4-pass FFT cross-correlation down to 16 × 16 px.",
+          "Wrote MATLAB scripts to extract friction velocity via the Clauser chart, compute 2D Turbulent Kinetic Energy (TKE2D), and validate smooth-wall Reynolds stresses against Moser et al. DNS data. Applied Boussinesq and Prandtl-Kolmogorov models to estimate Nusselt numbers from flow data and compared them against independent SRHT thermal rig measurements."
         ],
         results: [
           "Doubled PIV measurement signal quality / accuracy through hardware synchronization and optical calibration.",
@@ -1547,8 +1547,8 @@
         ],
         metrics: [
           { k: "Publication", v: "ASME GT2027 (1st)" },
-          { k: "Diagnostics", v: "2D PIV + ΔT Rig" },
-          { k: "CFD Model", v: "k-ω SST vs DNS" }
+          { k: "Experimental Rig", v: "2D PIV · Re 12.5k–25k" },
+          { k: "Analysis & Validation", v: "PIVlab · MATLAB · DNS" }
         ],
         stack: ["2D PIV", "Wind Tunnel Testing", "STAR-CCM+", "Arduino Sync", "Python", "Heat Transfer"],
         visualTitle: "Near-Wall Turbulence & Heat Transfer Correlation (PIV vs. RANS / DNS)",
