@@ -1555,17 +1555,12 @@
         ],
         results: [
           "Surrogate Roughness Plates (1): Upscaled test plates were designed in CAD and 3D-printed to decouple roughness height (Rz, sphere radius from 1.5 to 6.0 mm) from surface density (As/At, covered area ratio from 0.02 to 0.69), reproducing internal LPBF cooling-channel roughness.",
-          "PIV Sensitivity Campaign (2): Systematically tested four parameters—particle injection time, laser power, lens aperture (f-stop), and camera distance/alignment—more than doubling the average cross-correlation strength (measurement precision) from 0.304 to 0.802 compared to the previous setup.",
-          "Smooth-Wall DNS Validation (3): Validated the optimized rig against Moser et al. channel-flow DNS Reynolds stress profiles (streamwise, wall-normal, and shear stresses); because TKE and Reynolds stresses share the same velocity-fluctuation variables, this close match across y+ ≤ 400 confirmed the reliability of the TKE measurements.",
-          "Roughness Database & Heat Transfer Match (4): Tested the full plate matrix across Re = 12,500–25,000, showing that TKE2D rises with height and density to a peak near As/At ≈ 0.24 before dropping in the skimming-flow regime—matching the Nusselt number (Nu) trends measured on the exact same plates in a colleague's SRHT thermal rig.",
-          "Flow-Based Nusselt Prediction (5): Evaluated an analytical model predicting Nu purely from isothermal TKE and fluid mechanics; it tracked smooth-wall heat transfer within ±10% of Gnielinski, but overpredicted dense rough plates because solid spheres visually obstruct the camera below crest height (y < Rz), hiding trapped fluid and thermal shielding."
+          "PIV Sensitivity Campaign: Systematically tested four parameters—particle injection time, laser power, lens aperture (f-stop), and camera distance/alignment—more than doubling the average cross-correlation strength (measurement precision) from 0.304 to 0.802 compared to the previous setup.",
+          "Smooth-Wall DNS Validation (2): Validated the optimized rig against Moser et al. channel-flow DNS Reynolds stress profiles (streamwise, wall-normal, and shear stresses); because TKE and Reynolds stresses share the same velocity-fluctuation variables, this close match across y+ ≤ 400 confirmed the reliability of the TKE measurements.",
+          "Roughness Database & Heat Transfer Match (3): Tested the full plate matrix across Re = 12,500–25,000, showing that TKE2D rises with height and density to a peak near As/At ≈ 0.24 before dropping in the skimming-flow regime—matching the Nusselt number (Nu) trends measured on the exact same plates in a colleague's SRHT thermal rig.",
+          "Flow-Based Nusselt Prediction (4): Evaluated an analytical model predicting Nu purely from isothermal TKE and fluid mechanics; it tracked smooth-wall heat transfer within ±10% of Gnielinski, but overpredicted dense rough plates because solid spheres visually obstruct the camera below crest height (y < Rz), hiding trapped fluid and thermal shielding.",
+          "PIV Wake Topology & Flow Regimes (5): Captured three distinct near-wall regimes on the Rz = 3.0 mm series as density increases—active wake separation and vortex shedding at peak turbulence (As/At ≈ 0.24), steady trapped recirculation shielding the base wall (As/At ≈ 0.55), and crest-level skimming flow at maximum packing (As/At ≈ 0.69)."
         ],
-        metrics: [
-          { k: "Publication", v: "ASME GT2027 (1st)" },
-          { k: "Experimental Rig", v: "2D PIV · Re 12.5k–25k" },
-          { k: "Analysis & Validation", v: "PIVlab · MATLAB · DNS" }
-        ],
-        stack: ["2D PIV", "Wind Tunnel Testing", "PIVlab", "MATLAB", "Arduino Sync", "Heat Transfer"],
         visuals: [
           {
             title: "1. Upscaled Surrogate Plates (Rz & As/At)",
@@ -1573,24 +1568,24 @@
             alt: "3D-printed upscaled spherical roughness plates showing increasing Rz and As/At"
           },
           {
-            title: "2. PIV Sensitivity Campaign (0.304 → 0.802)",
-            src: "siemens-sensitivity.png",
-            alt: "PIV cross-correlation strength improvement before and after sensitivity optimization"
-          },
-          {
-            title: "3. Smooth-Wall Validation vs. Moser DNS",
+            title: "2. Smooth-Wall Validation vs. Moser DNS",
             src: "siemens-dns-validation.png",
             alt: "Inner-scaled Reynolds stress profiles compared against Moser et al. DNS"
           },
           {
-            title: "4. Global TKE2D vs. SRHT Nusselt Number",
+            title: "3. Global TKE2D vs. SRHT Nusselt Number",
             src: "siemens-tke-nu.png",
             alt: "Dual-axis comparison of spatially averaged TKE2D and SRHT Nusselt number across As/At"
           },
           {
-            title: "5. Flow-Based Nusselt Prediction & Optical Limits",
+            title: "4. Flow-Based Nusselt Prediction & Optical Limits",
             src: "siemens-nu-prediction.png",
             alt: "Comparison between PIV-predicted Nusselt number and measured thermal Nusselt number"
+          },
+          {
+            title: "5. PIV Near-Wall Wake Regimes (Shedding, Recirculation & Skimming)",
+            src: "siemens-piv-wakes.png",
+            alt: "PIV streamlines showing active wake shedding, trapped recirculation, and skimming flow"
           }
         ]
       },
