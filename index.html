@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Younes Mazed — Aerodynamics, CFD &amp; Propulsion Engineer</title>
 
-  <!-- Fonts: Formal Editorial Sans + Clean Mono for Metrics -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
@@ -59,7 +57,6 @@
       cursor: pointer;
     }
 
-    /* ---------------- TOP NAVIGATION ---------------- */
     .topbar {
       position: sticky;
       top: 0;
@@ -167,7 +164,6 @@
       background: var(--bg-subtle);
     }
 
-    /* ---------------- PROFILE HERO BAND ---------------- */
     .profile-band {
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
@@ -192,7 +188,6 @@
       min-width: 280px;
     }
 
-    /* Dedicated Photo Frame */
     .photo-frame {
       position: relative;
       width: 92px;
@@ -340,7 +335,6 @@
       margin-top: 2px;
     }
 
-    /* ---------------- MAIN SPLIT WORKSPACE (MAP LEFT, SECTIONS RIGHT) ---------------- */
     .workspace {
       max-width: 1480px;
       margin: 0 auto;
@@ -349,7 +343,6 @@
       min-height: calc(100vh - 210px);
     }
 
-    /* LEFT: STICKY INTERACTIVE MAP */
     .map-panel {
       position: sticky;
       top: 64px;
@@ -415,7 +408,6 @@
       background: #eef1f4;
     }
 
-    /* Subtle formal tint on standard OSM tiles so it fits the Nero & Oro palette */
     .map-panel .leaflet-tile-pane {
       filter: saturate(0.55) contrast(1.03);
     }
@@ -439,7 +431,6 @@
       white-space: nowrap;
     }
 
-    /* RIGHT: PROJECTS & SOFTWARE PANEL */
     .projects-panel {
       padding: 24px 28px 40px;
       background: #ffffff;
@@ -475,7 +466,6 @@
       font-weight: 500;
     }
 
-    /* Filter & Sort Bar */
     .controls-bar {
       display: flex;
       align-items: center;
@@ -540,7 +530,6 @@
       border-color: var(--ink-black);
     }
 
-    /* Project Cards */
     .project-list {
       display: flex;
       flex-direction: column;
@@ -637,7 +626,6 @@
       color: var(--gold-bright);
     }
 
-    /* Inline Expanded Dossier */
     .card-details {
       display: none;
       border-top: 1px solid var(--border);
@@ -782,7 +770,6 @@
       color: var(--ink-muted);
     }
 
-    /* ---------------- SOFTWARE CATALOG VIEW ---------------- */
     .software-list {
       display: flex;
       flex-direction: column;
@@ -878,7 +865,6 @@
       flex-shrink: 0;
     }
 
-    /* Custom Leaflet Markers */
     .pin-project {
       width: 24px;
       height: 24px;
@@ -924,7 +910,6 @@
       margin-top: 2px;
     }
 
-    /* ---------------- FOOTER / CONTACT ---------------- */
     .site-footer {
       border-top: 1px solid var(--border);
       background: #111111;
@@ -954,7 +939,6 @@
       color: var(--gold-bright);
     }
 
-    /* ---------------- MODALS ---------------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1031,7 +1015,6 @@
       background: var(--bg-subtle);
     }
 
-    /* Contact Modal Specifics */
     .contact-quote {
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
@@ -1163,7 +1146,6 @@
       color: #9b1c1c;
     }
 
-    /* ---------------- RESPONSIVE ---------------- */
     @media (max-width: 1024px) {
       .workspace {
         grid-template-columns: 1fr;
@@ -1221,7 +1203,6 @@
 </head>
 <body>
 
-  <!-- TOP BAR -->
   <header class="topbar">
     <a href="#" class="brand">
       <span class="brand-accent"></span>
@@ -1241,15 +1222,9 @@
     </div>
   </header>
 
-  <!-- PROFILE HERO WITH PHOTO SLOT -->
   <section class="profile-band">
     <div class="profile-inner">
       <div class="profile-left">
-        <!--
-          TO ADD YOUR PHOTO:
-          Upload a square portrait named "profile.jpg" into your GitHub repository root.
-          It will automatically replace the "YM" monogram below.
-        -->
         <div class="photo-frame" id="photoFrame">
           <img src="profile.jpg" alt="Younes Mazed" onerror="document.getElementById('photoFrame').classList.add('no-photo');" />
           <div class="photo-fallback">
@@ -1289,9 +1264,7 @@
     </div>
   </section>
 
-  <!-- MAIN WORKSPACE (MAP ON LEFT, PROJECTS / SOFTWARE ON RIGHT) -->
   <main class="workspace">
-    <!-- LEFT: STICKY INTERACTIVE MAP -->
     <aside class="map-panel" id="map-section">
       <div class="map-toolbar">
         <span class="map-title">Project &amp; Location Map</span>
@@ -1310,9 +1283,7 @@
       </div>
     </aside>
 
-    <!-- RIGHT: PROJECTS & SOFTWARE PANEL -->
     <section class="projects-panel" id="projects">
-      <!-- PROJECTS VIEW -->
       <div class="panel-view active" id="projectsView">
         <div class="panel-header">
           <h2>Engineering Projects</h2>
@@ -1340,7 +1311,6 @@
         <div class="project-list" id="projectList"></div>
       </div>
 
-      <!-- SOFTWARE VIEW -->
       <div class="panel-view" id="softwareView">
         <div class="panel-header">
           <h2>Software &amp; Technical Stack</h2>
@@ -1362,7 +1332,6 @@
     </section>
   </main>
 
-  <!-- FOOTER (KEPT INTACT) -->
   <footer class="site-footer" id="contact">
     <div class="footer-inner">
       <div>
@@ -1382,7 +1351,6 @@
     </div>
   </footer>
 
-  <!-- CV DOWNLOAD MODAL -->
   <div class="modal-backdrop" id="cvModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1411,7 +1379,6 @@
     </div>
   </div>
 
-  <!-- CONTACT MODAL -->
   <div class="modal-backdrop" id="contactModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1455,7 +1422,6 @@
     </div>
   </div>
 
-  <!-- VISUAL ZOOM MODAL -->
   <div class="modal-backdrop" id="visualModal">
     <div class="modal-card wide">
       <div class="modal-head">
@@ -1466,11 +1432,9 @@
     </div>
   </div>
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script>
-    // ---------------- DATA ----------------
     const CURRENT_LOCATION = {
       name: "Mont-Saint-Martin, France",
       coords: [49.5419, 5.7819],
@@ -1631,24 +1595,18 @@
             <rect x="24" y="55" width="105" height="58" rx="5" fill="#111"/>
             <text x="76" y="81" font-size="11" fill="#e0ad26" font-weight="700" text-anchor="middle">1. Param Input</text>
             <text x="76" y="97" font-size="9.5" fill="#ccc" text-anchor="middle">AoA · Mesh · BC</text>
-
             <line x1="129" y1="84" x2="156" y2="84" stroke="#111" stroke-width="2"/>
             <polygon points="156,79 164,84 156,89" fill="#111"/>
-
             <rect x="166" y="55" width="112" height="58" rx="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
             <text x="222" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">2. Python / Java</text>
             <text x="222" y="97" font-size="9.5" fill="#666" text-anchor="middle">Auto Mesh + Setup</text>
-
             <line x1="278" y1="84" x2="305" y2="84" stroke="#111" stroke-width="2"/>
             <polygon points="305,79 313,84 305,89" fill="#111"/>
-
             <rect x="315" y="55" width="105" height="58" rx="5" fill="#fff" stroke="#c8961e" stroke-width="2"/>
             <text x="367" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">3. CFD Solver</text>
             <text x="367" y="97" font-size="9.5" fill="#666" text-anchor="middle">OpenFOAM / STAR</text>
-
             <line x1="420" y1="84" x2="447" y2="84" stroke="#111" stroke-width="2"/>
             <polygon points="447,79 455,84 447,89" fill="#111"/>
-
             <rect x="457" y="55" width="82" height="58" rx="5" fill="#fbf6e8" stroke="#c8961e" stroke-width="1.8"/>
             <text x="498" y="81" font-size="11" fill="#111" font-weight="700" text-anchor="middle">4. Plots</text>
             <text x="498" y="97" font-size="9.5" fill="#705107" text-anchor="middle">CL · CD · Cp</text>
@@ -1664,7 +1622,7 @@
         period: "2024 – 2025",
         sortOrder: 202411,
         compactOverview: true,
-        summary: "Participated in the E-Team Pisa Formula Student aerodynamics group during the Pisa period, focusing on basic CAD modeling, observing workflow practices, and assisting with CFD simulations.",
+        summary: "Participated in the E-Team Pisa Formula Student aerodynamics group during the Pisa period, focusing on basic CAD modeling, observing workflow practices, and helping with CFD simulations.",
         overview: [
           "Joined the E-Team Pisa aerodynamics group during the Pisa exchange/internship period.",
           "Worked on basic 3D CAD modeling and component geometry checks.",
@@ -1795,14 +1753,12 @@
       }
     ];
 
-    // ---------------- STATE ----------------
     let activeRightView = "projects";
     let activeCategory = "All";
     let activeSoftwareCategory = "All";
     let sortMode = "alpha";
     let selectedProjectId = "siemens-am-piv";
 
-    // ---------------- INIT MAP (STANDARD OPENSTREETMAP, NO API KEY) ----------------
     const map = L.map("map", {
       zoomControl: true,
       scrollWheelZoom: true
@@ -1813,13 +1769,12 @@
       maxZoom: 19
     }).addTo(map);
 
-    // Subtle route lines connecting engineering hubs
     const routeCoords = [
-      [43.7228, 10.4017], // Pisa
-      [50.3571, 3.5183],  // Valenciennes
-      [58.7075, 15.7736], // Finspang
-      [49.5419, 5.7819],  // Mont-Saint-Martin / Longwy
-      [50.3571, 3.5183]   // Valenciennes
+      [43.7228, 10.4017],
+      [50.3571, 3.5183],
+      [58.7075, 15.7736],
+      [49.5419, 5.7819],
+      [50.3571, 3.5183]
     ];
 
     L.polyline(routeCoords, {
@@ -1829,7 +1784,6 @@
       dashArray: "6, 8"
     }).addTo(map);
 
-    // Current Location Marker
     const currentMarker = L.marker(CURRENT_LOCATION.coords, {
       icon: L.divIcon({
         className: "",
@@ -1844,7 +1798,6 @@
       <div class="popup-sub">${CURRENT_LOCATION.note}</div>
     `);
 
-    // Group project markers by city so clicking a city pin selects a project there
     const cityGroups = [
       { city: "Finspång, Sweden", coords: [58.7075, 15.7736], defaultProjectId: "siemens-am-piv", sub: "Siemens Energy · Wind Tunnel 2D PIV & Heat Transfer" },
       { city: "Valenciennes, France", coords: [50.3571, 3.5183], defaultProjectId: "pecan-flow-control", sub: "INSA HDF · Flow Control & CFD Automation" },
@@ -1892,7 +1845,6 @@
       }
     }
 
-    // ---------------- VIEW SWITCHER (PROJECTS <-> SOFTWARE) ----------------
     function setRightView(viewName, scrollToPanel = false) {
       activeRightView = viewName;
       document.getElementById("projectsView").classList.toggle("active", viewName === "projects");
@@ -1915,7 +1867,6 @@
       selectProject(projectId, true);
     }
 
-    // ---------------- RENDER PROJECTS ----------------
     function getFilteredSortedProjects() {
       let list = activeCategory === "All"
         ? [...PROJECTS]
@@ -1952,68 +1903,78 @@
             </div>
 
             <div class="card-details">
-              <div class="detail-tabs">
-                <button type="button" class="detail-tab active" onclick="switchTab(event, '${p.id}', 'overview')">Overview</button>
-                <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'method')">Methodology &amp; Stack</button>
-                <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'results')">Results &amp; Visuals</button>
-              </div>
-
-              <div class="tab-pane active" data-pane="${p.id}-overview">
-                <ul class="detail-list">
-                  ${p.overview.map(item => `<li>${item}</li>`).join("")}
-                </ul>
-                <div class="stack-tags">
-                  ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
+              ${p.compactOverview ? `
+                <div class="tab-pane active">
+                  <ul class="detail-list">
+                    ${p.overview.map(item => `<li>${item}</li>`).join("")}
+                  </ul>
+                  <div class="stack-tags">
+                    ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
+                  </div>
                 </div>
-              </div>
-
-              <div class="tab-pane" data-pane="${p.id}-method">
-                <ul class="detail-list">
-                  ${p.methodology.map(item => `<li>${item}</li>`).join("")}
-                </ul>
-                <div class="metrics-grid">
-                  ${p.metrics.map(m => `
-                    <div class="metric-item">
-                      <div class="metric-k">${m.k}</div>
-                      <div class="metric-v">${m.v}</div>
-                    </div>
-                  `).join("")}
+              ` : `
+                <div class="detail-tabs">
+                  <button type="button" class="detail-tab active" onclick="switchTab(event, '${p.id}', 'overview')">Overview</button>
+                  <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'method')">Methodology &amp; Stack</button>
+                  <button type="button" class="detail-tab" onclick="switchTab(event, '${p.id}', 'results')">Results &amp; Visuals</button>
                 </div>
-              </div>
 
-              <div class="tab-pane" data-pane="${p.id}-results">
-                <ul class="detail-list">
-                  ${p.results.map(item => `<li>${item}</li>`).join("")}
-                </ul>
-                ${p.visuals ? `
-                  <div class="visual-grid">
-                    ${p.visuals.map((v, idx) => `
-                      <div class="visual-box" onclick="openVisualModal('${p.id}', ${idx})">
-                        <img src="${v.src}" alt="${v.alt}" style="width:100%; height:150px; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
-                        <div class="visual-caption">
-                          <span>${v.title}</span>
-                          <span style="color: var(--gold); font-weight: 600; flex-shrink:0; margin-left:8px;">Zoom</span>
-                        </div>
+                <div class="tab-pane active" data-pane="${p.id}-overview">
+                  <ul class="detail-list">
+                    ${p.overview.map(item => `<li>${item}</li>`).join("")}
+                  </ul>
+                  <div class="stack-tags">
+                    ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
+                  </div>
+                </div>
+
+                <div class="tab-pane" data-pane="${p.id}-method">
+                  <ul class="detail-list">
+                    ${p.methodology.map(item => `<li>${item}</li>`).join("")}
+                  </ul>
+                  <div class="metrics-grid">
+                    ${p.metrics.map(m => `
+                      <div class="metric-item">
+                        <div class="metric-k">${m.k}</div>
+                        <div class="metric-v">${m.v}</div>
                       </div>
                     `).join("")}
                   </div>
-                ` : `
-                  <div class="visual-box" onclick="openVisualModal('${p.id}')">
-                    ${p.visualSvg}
-                    <div class="visual-caption">
-                      <span>${p.visualTitle}</span>
-                      <span style="color: var(--gold); font-weight: 600;">Click to enlarge</span>
+                </div>
+
+                <div class="tab-pane" data-pane="${p.id}-results">
+                  <ul class="detail-list">
+                    ${p.results.map(item => `<li>${item}</li>`).join("")}
+                  </ul>
+                  ${p.visuals ? `
+                    <div class="visual-grid">
+                      ${p.visuals.map((v, idx) => `
+                        <div class="visual-box" onclick="openVisualModal('${p.id}', ${idx})">
+                          <img src="${v.src}" alt="${v.alt}" style="width:100%; height:150px; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
+                          <div class="visual-caption">
+                            <span>${v.title}</span>
+                            <span style="color: var(--gold); font-weight: 600; flex-shrink:0; margin-left:8px;">Zoom</span>
+                          </div>
+                        </div>
+                      `).join("")}
                     </div>
-                  </div>
-                `}
-              </div>
+                  ` : `
+                    <div class="visual-box" onclick="openVisualModal('${p.id}')">
+                      ${p.visualSvg}
+                      <div class="visual-caption">
+                        <span>${p.visualTitle}</span>
+                        <span style="color: var(--gold); font-weight: 600;">Click to enlarge</span>
+                      </div>
+                    </div>
+                  `}
+                </div>
+              `}
             </div>
           </article>
         `;
       }).join("");
     }
 
-    // ---------------- RENDER SOFTWARE CATALOG ----------------
     function renderSoftware() {
       const container = document.getElementById("softwareList");
       const list = activeSoftwareCategory === "All"
@@ -2083,7 +2044,6 @@
       });
     }
 
-    // ---------------- EVENTS ----------------
     document.getElementById("navProjectsBtn").addEventListener("click", () => {
       setRightView("projects", true);
     });
@@ -2136,7 +2096,6 @@
       document.getElementById("mapCoords").textContent = "51.50° N, 10.50° E";
     });
 
-    // ---------------- CONTACT FORM SUBMISSION ----------------
     document.getElementById("contactForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const form = e.target;
@@ -2182,7 +2141,6 @@
       }
     });
 
-    // ---------------- MODALS ----------------
     document.getElementById("openCvBtn").addEventListener("click", () => {
       document.getElementById("cvModal").classList.add("open");
     });
@@ -2219,7 +2177,6 @@
       }
     });
 
-    // ---------------- SMART TOPBAR (HIDE ON SCROLL DOWN, SHOW ON SCROLL UP) ----------------
     const topbarEl = document.querySelector(".topbar");
     let lastScrollY = window.scrollY;
 
@@ -2235,7 +2192,6 @@
       lastScrollY = currentY;
     }, { passive: true });
 
-    // Initial render
     renderProjects();
     renderSoftware();
     setTimeout(() => {
