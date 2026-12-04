@@ -1119,28 +1119,28 @@
         coords: [50.3571, 3.5183],
         period: "Sep 2025 – Feb 2026",
         sortOrder: 202602,
-        summary: "Led a 6-engineer CFD campaign on a full-scale Grand Tourer evaluating passive side skirts, rear wheel fairings, and 25 continuous active air-jets to convert highway lift into net downforce.",
+        summary: "External aerodynamic optimization of a 2030 Gran Turismo concept car for Pecan Partners, aimed at reducing drag (Cd) and lift (Cl) by integrating passive and active flow-control devices.",
         overview: [
-          "Project Manager (Chef de projet) of a 6-engineer team tasked by Pecan Partners with driving a Grand Tourer (GT2030) toward Cx < 0.25 and Cz < 0 while preserving exterior styling constraints.",
-          "Upgraded the baseline from an idealized flat floor to a realistic underbody (battery pack, exhaust line, 40 mm front tire deflectors, and 20 mm rear diffuser channels), establishing a realistic reference of Cx = 0.2727 and Cz = +0.0304.",
-          "Structured the study into three isolated campaigns: 6 passive side-skirt geometries, 2 passive rear wheel fairings, and 3 active wheel-arch air-jet blowing regimes."
+          "Project Lead & Head of Simulation for a 6-engineer team—allocating technical tasks, tracking project milestones, and directing the CFD validation strategy.",
+          "Proposed and structured the passive aerodynamic campaign, combining a parametric side-skirt study (varying width and thickness) with rear wheel covers to seal underbody and wheel-arch flows.",
+          "Conceived an active flow-control alternative to preserve exterior styling appeal for customers: replacing the solid rear wheel cover with a series of air injectors creating an 'air wall' that replicates the sealing function of a physical fairing."
         ],
         methodology: [
-          "Half-car symmetry domain in STAR-CCM+ at V = 36 m/s (130 km/h, Re ≈ 1.1 × 10⁷) with Low-Reynolds prism layers targeting y+ ≈ 1 (first cell height y ≈ 1.22 × 10⁻⁵ m) and local volumetric controls around skirts and wheel arches.",
-          "Validated the baseline with unsteady LES, then benchmarked steady RANS k-ω SST (oscillatory wake) against k-ε Realizable (converged within 4,000 iterations, closely matching LES drag) for the 11-case parametric matrix.",
-          "Enforced strict variable isolation by swapping modified CATIA / STAR-CCM+ geometries into the identical reference mesh and solver setup to eliminate numerical bias."
+          "Built a realistic baseline incorporating a detailed underbody (battery pack, exhaust line, 40 mm front deflectors, and 20 mm rear diffuser) in a half-car symmetry domain at V = 36 m/s (130 km/h, Re ≈ 1.1 × 10⁷) with Low-Reynolds prism layers targeting y+ ≈ 1.",
+          "Benchmarked unsteady LES against steady RANS k-ω SST and k-ε Realizable in STAR-CCM+, selecting k-ε Realizable for its tight convergence (4,000 iterations) and close agreement with LES baseline drag across the 11-case parametric matrix.",
+          "Enforced strict variable isolation by substituting modified CATIA / STAR-CCM+ geometries into the identical reference mesh and solver setup, adding local volumetric controls around the skirts and rear wheel arches."
         ],
         results: [
-          "Passive Side Skirts (7 cm width × 5–15 mm thickness): Flipped positive lift (Cz = +0.0304) into clean net downforce down to Cz = -0.0422 (ΔCz = -0.073), with the 7 cm × 15 mm geometry limiting the drag penalty to +2.0% (Cx = 0.2782) by suppressing flank recirculation.",
-          "Active Virtual Fairing (25 continuous square jets at 40 m/s): Inverted lift into downforce (Cz = -0.020) with a lower drag penalty (+4.15%, Cx = 0.284) than a solid short rear wheel fairing (Cz = +0.0136, +5.25% Cx), whereas 120 m/s over-energized the wake (+11.5% Cx).",
-          "Critical CFD Takeaway: Diagnosed that steady-state stationary wheels under-predict real wheel-cavity vortex shedding, causing wheel fairings to register mostly as added wetted area—identifying MRF/sliding-mesh wheel rotation as the priority fidelity upgrade."
+          "Passive Side Skirts (7 cm width × 5–15 mm thickness): Flipped baseline lift (Cl = +0.0304) into net downforce down to Cl = -0.0422 (ΔCl = -0.073), with the 7 cm × 15 mm configuration limiting the drag penalty to +2.0% (Cd = 0.2782) by minimizing flank recirculation.",
+          "Active 'Air Wall' Fairing (25 continuous square injectors at 40 m/s): Inverted lift into downforce (Cl = -0.020) with a smaller drag penalty (+4.15%, Cd = 0.284) than a solid short rear wheel cover (Cl = +0.0136, +5.25% Cd), whereas 120 m/s over-energized the wake (+11.5% Cd).",
+          "Critical CFD Takeaway: Diagnosed that steady-state stationary wheels under-predict real wheel-cavity vortex shedding, causing wheel covers to register mostly as added wetted area—identifying MRF/sliding-mesh wheel rotation as the next fidelity upgrade."
         ],
         metrics: [
-          { k: "Role & Scope", v: "Lead (6 Eng. · 11 Runs)" },
+          { k: "Aero Targets", v: "Cd < 0.25 · Cl < 0" },
           { k: "Flow Regime", v: "Re 1.1e7 · y+ ≈ 1" },
-          { k: "Best Downforce", v: "Cz +0.030 -> -0.042" }
+          { k: "Solver & Scope", v: "LES / RANS · 11 Runs" }
         ],
-        stack: ["STAR-CCM+", "CATIA V5", "LES & RANS (k-ε / k-ω SST)", "Active Air-Jets", "Passive Side Skirts", "Low-Re Meshing"],
+        stack: ["External Aerodynamics", "STAR-CCM+", "CATIA V5", "Passive & Active Flow Control", "Team Leadership", "LES & RANS"],
         visualTitle: "Rear Wheel-Arch Velocity LIC Field: Reference vs. Active Air-Jet Control (40 & 120 m/s)",
         visualSvg: `
           <img src="pecan-results.png" alt="GT2030 Active Flow Control CFD Velocity Contours" style="width:100%; height:auto; display:block; border-radius:4px;" />
@@ -1493,13 +1493,8 @@
                 <ul class="detail-list">
                   ${p.overview.map(item => `<li>${item}</li>`).join("")}
                 </ul>
-                <div class="metrics-grid">
-                  ${p.metrics.map(m => `
-                    <div class="metric-item">
-                      <div class="metric-k">${m.k}</div>
-                      <div class="metric-v">${m.v}</div>
-                    </div>
-                  `).join("")}
+                <div class="stack-tags">
+                  ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
                 </div>
               </div>
 
@@ -1507,8 +1502,13 @@
                 <ul class="detail-list">
                   ${p.methodology.map(item => `<li>${item}</li>`).join("")}
                 </ul>
-                <div class="stack-tags">
-                  ${p.stack.map(s => `<span class="stack-tag">${s}</span>`).join("")}
+                <div class="metrics-grid">
+                  ${p.metrics.map(m => `
+                    <div class="metric-item">
+                      <div class="metric-k">${m.k}</div>
+                      <div class="metric-v">${m.v}</div>
+                    </div>
+                  `).join("")}
                 </div>
               </div>
 
