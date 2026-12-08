@@ -771,7 +771,7 @@
       padding: 8px;
     }
 
-    .visual-grid .visual-box:last-child:nth-child(odd) {
+    .visual-grid .visual-box:last-child:nth-child(odd):not(.paired) {
       grid-column: 1 / -1;
     }
 
@@ -786,6 +786,13 @@
 
     .visual-grid .visual-box.paired {
       grid-column: auto;
+    }
+
+    .visual-grid .visual-box.paired img {
+      width: auto !important;
+      max-width: 100%;
+      max-height: 210px;
+      margin: 0 auto;
     }
 
     .visual-box.table-card {
@@ -1852,14 +1859,14 @@
                 src: "minor-openfoam-pressure.png",
                 alt: "ParaView static pressure contours around the NACA 0012 airfoil at 0 degrees and 10 degrees",
                 paired: true,
-                height: "235px"
+                height: "210px"
               },
               {
                 title: "3. Velocity Magnitude Comparison (10° vs. 0°)",
                 src: "minor-openfoam-velocity.png",
                 alt: "ParaView velocity magnitude contours around the NACA 0012 airfoil at 10 degrees and 0 degrees",
                 paired: true,
-                height: "235px"
+                height: "210px"
               }
             ]
           }
