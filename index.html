@@ -784,6 +784,10 @@
       max-height: 290px;
     }
 
+    .visual-grid .visual-box.paired {
+      grid-column: auto;
+    }
+
     .visual-box.table-card {
       display: flex;
       flex-direction: column;
@@ -1803,16 +1807,35 @@
           {
             tabLabel: "5. OpenFOAM NACA",
             objectives: [
-              "Learn the Linux command-line OpenFOAM workflow from scratch using a canonical NACA airfoil case.",
-              "Configure mesh generation, boundary conditions, turbulence dictionaries, and force-coefficient monitoring without a GUI."
+              "Learn the Linux command-line OpenFOAM workflow from scratch—configuring case directories, meshing, boundary conditions, and solver dictionaries without a GUI.",
+              "Run a compact 2D turbulent study on a symmetric NACA 0012 airfoil at 0° (horizontal) and 10° incidence using k-ω SST (simpleFoam) and visualize the results in ParaView."
             ],
             results: [
-              "Successfully ran converged OpenFOAM simulations and extracted lift/drag polars and surface pressure distributions.",
-              "Built a clean, reproducible OpenFOAM case template for future Linux-based CFD and ParaView post-processing."
+              "Meshing & Setup (1): Built the domain with blockMesh and snappyHexMesh using two volumetric refinement boxes and 6 boundary-layer prism layers (y+ ≈ 1) around the NACA 0012 profile, rotating the STL by 10° via surfaceTransformPoints.",
+              "Pressure & Velocity Fields (2 & 3): Converged steady simpleFoam runs at U = 45 m/s (residuals down to 10⁻⁵–10⁻⁶ over 1,000 iterations) showed symmetric pressure and wake profiles at 0°, versus a sharp leading-edge pressure differential, accelerated lower-surface flow, and a wider deflected wake at 10°.",
+              "Aerodynamic Takeaway: Consistent with NASA NACA 0012 reference trends, tilting the profile to 10° increased drag (Cd) due to larger frontal area and wake losses while shifting lift (Cl) from zero into downforce."
             ],
             visuals: [
-              { title: "1. OpenFOAM Mesh & Domain", src: "minor-openfoam-1.png", alt: "NACA airfoil mesh generated for OpenFOAM" },
-              { title: "2. Velocity & Pressure Field", src: "minor-openfoam-2.png", alt: "OpenFOAM NACA airfoil velocity and pressure contours in ParaView" }
+              {
+                title: "1. OpenFOAM Mesh & Boundary-Layer Refinement (blockMesh + snappyHexMesh)",
+                src: "minor-openfoam-mesh.jpg",
+                alt: "NACA 0012 mesh showing volumetric refinement boxes and 6 near-wall prism layers",
+                wide: true
+              },
+              {
+                title: "2. Pressure Field Comparison (0° vs. 10°)",
+                src: "minor-openfoam-pressure.png",
+                alt: "ParaView static pressure contours around the NACA 0012 airfoil at 0 degrees and 10 degrees",
+                paired: true,
+                height: "235px"
+              },
+              {
+                title: "3. Velocity Magnitude Comparison (10° vs. 0°)",
+                src: "minor-openfoam-velocity.png",
+                alt: "ParaView velocity magnitude contours around the NACA 0012 airfoil at 10 degrees and 0 degrees",
+                paired: true,
+                height: "235px"
+              }
             ]
           }
         ]
@@ -2176,8 +2199,8 @@
                           </div>
                         </div>
                       ` : `
-                        <div class="visual-box ${v.wide ? "wide" : ""}" onclick="openVisualModal('${p.id}', ${vIdx}, ${sIdx}, 'visuals')">
-                          <img src="${v.src}" alt="${v.alt}" style="width:100%; height:${v.wide ? "auto" : "190px"}; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
+                        <div class="visual-box ${v.wide ? "wide" : ""}${v.paired ? " paired" : ""}" onclick="openVisualModal('${p.id}', ${vIdx}, ${sIdx}, 'visuals')">
+                          <img src="${v.src}" alt="${v.alt}" style="width:100%; height:${v.height ? v.height : (v.wide ? "auto" : "190px")}; object-fit:contain; background:#fafafa; display:block; border-radius:4px;" />
                           <div class="visual-caption">
                             <span>${v.title}</span>
                             <span style="color: var(--gold); font-weight: 600; flex-shrink:0; margin-left:8px;">Zoom</span>
