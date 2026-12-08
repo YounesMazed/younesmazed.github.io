@@ -1759,16 +1759,33 @@
           {
             tabLabel: "4. Backward-Facing Step",
             objectives: [
-              "Investigate turbulent flow separation and reattachment downstream of a backward-facing step.",
-              "Implement and test passive flow-control modifications to alter the recirculation zone and reduce reattachment length."
+              "Introduce passive flow-control techniques on a canonical backward-facing (descending) step to study turbulent separation, shear-layer development, and wake reattachment.",
+              "Perform a mesh sensitivity study (coarse, medium, and fine grids) to select a grid-independent baseline before testing multiple step-edge fillet radii and quantifying their impact on reattachment length."
             ],
             results: [
-              "Characterized the baseline shear layer, primary recirculation bubble, and reattachment point.",
-              "Demonstrated how passive geometric control energized the near-wall shear layer and shortened the separated wake region."
+              "Mesh Sensitivity Study (1): Evaluated three progressively refined hexahedral grids with local volumetric refinement around the step edge and separated wake, selecting a mesh resolution that accurately resolves near-wall gradients and the recirculation bubble without excessive computational cost.",
+              "Passive Step-Edge Fillet Configurations (2): Applied three rounded fillets of increasing radius to the sharp descending step corner to smoothly guide the detaching shear layer and reduce separation severity.",
+              "Reattachment Length & Recirculation Reduction (3): Comparing the streamline fields across configurations demonstrates that adding a step-edge fillet shortens the reattachment length from 6.6541 to 5.5985 (a reduction of 1.0556, or ~15.9%), directly shrinking the primary recirculation zone downstream of the step."
             ],
             visuals: [
-              { title: "1. Baseline Recirculation Zone", src: "minor-step-1.png", alt: "Backward-facing step baseline flow separation" },
-              { title: "2. Passive Control Comparison", src: "minor-step-2.png", alt: "Backward-facing step flow field with passive control" }
+              {
+                title: "1. Mesh Sensitivity Study (Coarse, Medium & Fine Grids)",
+                src: "minor-step-mesh.jpg",
+                alt: "Three mesh refinement levels around the backward-facing step for grid sensitivity analysis",
+                wide: true
+              },
+              {
+                title: "2. Passive Flow Control — Step-Edge Fillet Configurations",
+                src: "minor-step-fillets.png",
+                alt: "Three passive flow-control step geometries with increasing fillet radii highlighted in magenta",
+                wide: true
+              },
+              {
+                title: "3. Reattachment Length & Recirculation Zone Comparison",
+                src: "minor-step-reattachment.jpg",
+                alt: "Streamline comparison showing reattachment length reduction from 6.6541 to 5.5985 with step fillet",
+                wide: true
+              }
             ]
           },
           {
