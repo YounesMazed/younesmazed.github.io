@@ -1673,7 +1673,7 @@
         coords: [50.3571, 3.5183],
         period: "2024 – 2026",
         sortOrder: 202602,
-        summary: "Collection of five focused CFD studies covering bluff-body wakes, Java macro automation, supersonic missile aerodynamics, passive step-flow control, and OpenFOAM airfoil validation.",
+        summary: "Collection of five focused CFD studies covering bluff-body wakes, Java macro automation, high-speed missile aerodynamics, passive step-flow control, and OpenFOAM airfoil validation.",
         stack: ["STAR-CCM+", "OpenFOAM", "Java Macros", "Linux", "ParaView"],
         miniProjects: [
           {
@@ -1760,16 +1760,41 @@
           {
             tabLabel: "3. Kinzhal Missile",
             objectives: [
-              "Model high-speed compressible external flow around a Kinzhal missile geometry to analyze shock structures and aerodynamic loads.",
-              "Evaluate bow-shock standoff, pressure distribution, and drag behavior across high-speed flight conditions."
+              "Model high-speed turbulent external flow around a Kinzhal missile geometry in STAR-CCM+ (Spalart–Allmaras RANS, Re ≈ 8.0 × 10⁶) and run a parametric study across three tail-fin angles (50°, 60°, and 70°) to minimize drag (Cx).",
+              "Take the optimal fin geometry and compare the unpowered baseline against an active propulsion case (rear exhaust jet at 3,000 m/s) to evaluate its impact on the rear wake and base drag."
+            ],
+            objectiveVisuals: [
+              {
+                title: "Missile CAD Model & Parametric Tail-Fin Configurations (50°, 60° & 70°)",
+                src: "minor-kinzhal-geometry.png",
+                alt: "3D CAD model of the Kinzhal missile and fin-angle sketches at 50, 60, and 70 degrees",
+                wide: true
+              }
             ],
             results: [
-              "Resolved attached/detached shock waves, expansion fans, and high-pressure stagnation zones along the nose cone and fins.",
-              "Extracted axial and normal force coefficients along with Mach number and static pressure fields."
+              "Fin-Angle Parametric Study (1): Converged Spalart–Allmaras simulations (residuals 10⁻⁶–10⁻⁴) showed strong sensitivity to tail-fin angle—70° delivered the lowest drag (Cx = 0.325), outperforming 50° (Cx = 0.445) and 60° (Cx = 0.514).",
+              "Propulsion & Base-Drag Reduction (2): Adding the 3,000 m/s rear exhaust jet to the 70° configuration cut Cx from 0.325 down to 0.128 (a ~2.5× drag reduction, -60.6%). Comparing the pressure and velocity fields with vs. without propulsion shows why: the high-speed exhaust plume eliminates the rear base recirculation zone and repressurizes the tail, acting as active flow control."
             ],
             visuals: [
-              { title: "1. Geometry & Mesh Setup", src: "minor-kinzhal-1.png", alt: "Kinzhal missile CFD mesh and domain" },
-              { title: "2. Mach & Shock Structure", src: "minor-kinzhal-2.png", alt: "Kinzhal missile Mach contour and shock waves" }
+              {
+                type: "table",
+                title: "1. Drag Coefficient (Cx) Across Fin Angles & Propulsion",
+                headers: ["Configuration", "Cx", "Note"],
+                rows: [
+                  { cells: ["50° Fin (No Prop.)", "0.445", "Moderate drag"] },
+                  { cells: ["60° Fin (No Prop.)", "0.514", "Highest drag"], classes: ["", "cell-worst", ""] },
+                  { cells: ["70° Fin (No Prop.)", "0.325", "Best fin angle"], isRef: true },
+                  { cells: ["70° Fin + Propulsion", "0.128", "-60.6% (÷2.5)"], classes: ["", "cell-best", "cell-best"] }
+                ],
+                paired: true
+              },
+              {
+                title: "2. Pressure & Velocity Fields (Left: With Propulsion · Right: Without)",
+                src: "minor-kinzhal-comparison.jpg",
+                alt: "Comparison of static pressure and velocity fields around the missile with propulsion (left) and without propulsion (right)",
+                paired: true,
+                height: "280px"
+              }
             ]
           },
           {
@@ -2191,7 +2216,7 @@
                     </ul>
                     <div class="visual-grid">
                       ${mp.visuals.map((v, vIdx) => v.type === "table" ? `
-                        <div class="visual-box table-card ${v.wide ? "wide" : ""}" onclick="openVisualModal('${p.id}', ${vIdx}, ${sIdx}, 'visuals')">
+                        <div class="visual-box table-card ${v.wide ? "wide" : ""}${v.paired ? " paired" : ""}" onclick="openVisualModal('${p.id}', ${vIdx}, ${sIdx}, 'visuals')">
                           ${renderCfdTable(v)}
                           <div class="visual-caption">
                             <span>${v.title}</span>
