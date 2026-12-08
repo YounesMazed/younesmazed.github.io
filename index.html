@@ -1729,16 +1729,28 @@
           {
             tabLabel: "2. Macro Automation",
             objectives: [
-              "Parametrize the Ahmed Body setup and automate the full STAR-CCM+ workflow using Java macros.",
-              "Eliminate manual GUI steps across geometry updates, remeshing, solver execution, and automated post-processing exports."
+              "Develop Java macro automation in STAR-CCM+ for industrial CFD workflows—running multiple geometric configurations inside the exact same numerical environment without manual GUI repetition.",
+              "Apply the automated pipeline to a parametric study of the Ahmed Body rear slant angle (0° to 35° in 5° steps), automatically updating geometry, remeshing, solving, and recording drag coefficient (Cd) across every case."
+            ],
+            objectiveVisuals: [
+              {
+                title: "Ahmed Body Parametric Geometry & Rear Slant Angle Definition",
+                src: "minor-macro-geometry.png",
+                alt: "Ahmed Body reference geometry dimensions and interchangeable rear-end base slant angles",
+                wide: true
+              }
             ],
             results: [
-              "Built a repeatable end-to-end macro pipeline capable of running multi-configuration sweeps unattended.",
-              "Cut setup and post-processing turnaround time while ensuring identical mesh and solver settings across every run."
+              "Automated Industrial Sweep: Executed all eight slant-angle simulations (0°–35°) under identical mesh, boundary, and solver settings via a single Java macro, eliminating manual setup time and guaranteeing run-to-run consistency.",
+              "Optimal Drag Threshold (Parabolic Trend): Average drag coefficient (Cd) exhibits a clear U-shaped parabolic response across the tested angle range—decreasing from 0° to a distinct optimal minimum at 15° (Cd ≈ 0.43, highlighted in magenta) before rising again toward 35° as rear-slant separation and wake losses increase."
             ],
             visuals: [
-              { title: "1. Automated Macro Workflow", src: "minor-macro-1.png", alt: "Java macro automation pipeline and parametrization setup" },
-              { title: "2. Parametric Sweep Output", src: "minor-macro-2.png", alt: "Automated Ahmed Body parametric sweep results" }
+              {
+                title: "Automated Parametric Sweep — Drag Coefficient (Cd) vs. Slant Angle (0°–35°)",
+                src: "minor-macro-results.png",
+                alt: "STAR-CCM+ automated sweep plot showing Cd convergence and parabolic minimum at 15 degrees slant angle",
+                wide: true
+              }
             ]
           },
           {
