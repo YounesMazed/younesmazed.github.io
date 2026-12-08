@@ -1894,47 +1894,56 @@
         id: "pisa-1d-thermal",
         title: "Thermal-Hydraulic 1D Cooling Loop Validation",
         category: "Thermal",
-        organization: "University of Pisa · Energy Engineering",
+        organization: "University of Pisa · DICI (NTHS-Lab)",
         city: "Pisa, Italy",
         coords: [43.7228, 10.4017],
-        period: "2024",
-        sortOrder: 202406,
-        summary: "Built and validated 1D open- and closed-loop thermal-fluid models in ASYST across multiple coolants, eliminating thermal instability through heat exchanger redesign.",
+        period: "Sep 2024 – Jan 2025",
+        sortOrder: 202501,
+        summary: "1D System Thermal-Hydraulics (STH) modeling of Generation IV nuclear reactor cooling loops in ASYST—comparing water, liquid sodium, and liquid lead across open- and closed-loop natural and gas-assisted circulation.",
         overview: [
-          "Modeled transient and steady-state 1D thermal-hydraulic loops to evaluate heat rejection, pressure drops, and system stability.",
-          "Simulated multiple coolant properties across open-loop and closed-loop architectures.",
-          "Identified root causes of thermal oscillations and engineered a hardware-level wall-thickness modification."
+          "Completed a 5-month R&D internship within the Nuclear Thermal-Hydraulic Simulation Laboratory (NTHS-Lab) at the University of Pisa under Dr.-Ing. Nicola Forgione, focusing on thermohydraulic component scaling for Generation IV cooling systems (SCWR, SFR, LFR).",
+          "Built ASYST text-card input decks from scratch, progressing systematically from a simplified vertical open-loop riser to a full coupled closed-loop system reproducing the 7.5 m NACIE-UP liquid-metal facility.",
+          "Evaluated and compared three working fluids (water, liquid sodium, and liquid lead) across gas-assisted circulation, temperature-dependent thermophysical property verification, and buoyancy-driven natural circulation."
         ],
         methodology: [
-          "System-level 1D thermal-fluid discretization in ASYST coupling convective heat transfer, wall conduction, and loop hydraulics.",
-          "Sensitivity analysis on heat exchanger wall thickness, coolant flow rate, and thermal boundary conditions.",
-          "MATLAB post-processing for transient temperature margins and pressure-drop verification."
+          "Discretized the primary and secondary circuits into 1D ASYST hydrodynamic components—pipes, branches, gas–liquid separator/expansion vessel, time-dependent volumes/junctions (TDV/TDJ), and cylindrical heat structures coupling the 0.89 m heated section (FPS) to the 1.5 m water-cooled heat exchanger (HX).",
+          "Validated two-phase argon-assisted circulation against the analytical buoyancy–friction scaling law (m_l ∝ m_g^(1/3)) across stepped gas injection rates (10⁻⁶ to 5 × 10⁻³ kg/s), and ran natural-circulation power sweeps from 100 W up to 50 kW (open loop) and 15 kW (closed loop).",
+          "Verified temperature-dependent density, specific heat, dynamic viscosity, thermal conductivity, and low-Prandtl-number behavior (Pr ≈ 0.004–0.025) for liquid sodium (600–1100 K) and liquid lead (650–2000 K)."
         ],
         results: [
-          "Resolved thermal-hydraulic loop instabilities by optimizing heat exchanger wall thickness.",
-          "Validated safe operating envelopes across multiple working fluids."
+          "Loop Architecture & 1D Nodalization (1): Successfully translated the 7.5 m NACIE-UP physical facility into a coupled closed-loop ASYST model linking the primary liquid-metal circuit, argon lift-gas injection, expansion vessel separator, and secondary water heat exchanger.",
+          "Open-Loop Multi-Coolant Validation (2): Simulated argon-assisted circulation closely matched the analytical m_l ∝ m_g^(1/3) model for water (300 K) and liquid sodium (600 K), while liquid lead (650 K) delivered an order-of-magnitude higher mass flow rate (>24 kg/s) due to its high density (~10,600 kg/m³) and hydrostatic sensitivity.",
+          "Liquid-Metal Comparison — Na vs. Pb (3): Property sweeps confirmed opposite thermal-conductivity trends with temperature—decreasing for sodium (70 → 50 W/m·K) vs. increasing for lead (16 → 31 W/m·K). Under 0–50 kW natural circulation, lead sustained ~10× higher mass flow rates (7.65 vs. 0.91 kg/s), highlighting sodium's rapid heat transfer at moderate temperatures versus lead's high thermal inertia at elevated temperatures.",
+          "Closed-Loop Lead Stabilization & Validation (4): Diagnosed a rapid-cooling instability in the coupled lead–water closed loop that prevented steady state and resolved it by doubling the heat exchanger wall thickness to balance conductive thermal resistance. The stabilized loop ran cleanly up to 15 kW (5.06 kg/s) and reproduced the theoretical assisted-circulation power-law slope (R² = 0.992), with a constant offset reflecting real closed-loop pressure drops and separator non-idealities."
         ],
         metrics: [
-          { k: "Modeling Tool", v: "ASYST (1D)" },
-          { k: "Domain", v: "Thermal-Fluids" },
-          { k: "Outcome", v: "Stability Restored" }
+          { k: "Modeling Tool", v: "ASYST (1D STH)" },
+          { k: "Working Fluids", v: "H₂O · Na · Pb" },
+          { k: "Closed-Loop Fit", v: "R² = 0.992 · HX Fix" }
         ],
-        stack: ["ASYST 1D", "Heat Exchangers", "Thermal-Hydraulics", "MATLAB", "Heat Transfer"],
-        visualTitle: "1D Closed-Loop Thermal Stability Response (Before vs. Redesign)",
-        visualSvg: `
-          <svg viewBox="0 0 560 185" width="100%" style="display:block; background:#fafafa; border-radius:4px;">
-            <line x1="55" y1="150" x2="520" y2="150" stroke="#111" stroke-width="1.5"/>
-            <line x1="55" y1="25" x2="55" y2="150" stroke="#111" stroke-width="1.5"/>
-            <text x="20" y="90" font-size="11" fill="#555" transform="rotate(-90 20 90)" text-anchor="middle">Outlet Temp (T)</text>
-            <text x="285" y="173" font-size="11" fill="#555" text-anchor="middle">Transient Time (s)</text>
-            <path d="M 60 110 Q 110 38, 160 120 T 260 115 T 360 118 T 480 112" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="4,4"/>
-            <path d="M 60 110 Q 120 78, 190 82 L 500 82" fill="none" stroke="#c8961e" stroke-width="3"/>
-            <rect x="335" y="25" width="175" height="44" fill="#fff" stroke="#e5e5e5" rx="4"/>
-            <line x1="346" y1="40" x2="370" y2="40" stroke="#999" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="378" y="44" font-size="10.5" fill="#555">Initial Oscillatory Loop</text>
-            <line x1="346" y1="56" x2="370" y2="56" stroke="#c8961e" stroke-width="3"/>
-            <text x="378" y="60" font-size="10.5" fill="#111" font-weight="600">Redesigned HX Wall</text>
-          </svg>`
+        stack: ["ASYST (1D STH)", "Thermal-Hydraulics", "Two-Phase Flow", "Heat Exchangers", "Gen IV Nuclear", "System Validation"],
+        visuals: [
+          {
+            title: "1. NACIE-UP Loop & 1D ASYST Nodalization",
+            src: "pisa-nodalization.png",
+            alt: "Physical NACIE-UP cooling loop schematic alongside the coupled closed-loop 1D ASYST nodalization"
+          },
+          {
+            title: "2. Open-Loop Validation: Water, Sodium & Lead",
+            src: "pisa-openloop-validation.png",
+            alt: "Log-log comparison of ASYST vs. theoretical gas-assisted circulation for H2O, Na, and Pb"
+          },
+          {
+            title: "3. Liquid-Metal Comparison: Conductivity & Natural Flow",
+            src: "pisa-coolant-comparison.png",
+            alt: "Comparison of thermal conductivity vs. temperature and natural circulation mass flow vs. power for Pb and Na"
+          },
+          {
+            title: "4. Closed-Loop Lead: Natural & Assisted Circulation",
+            src: "pisa-closedloop-validation.png",
+            alt: "Stabilized closed-loop lead natural circulation up to 15 kW and gas-assisted validation against theory"
+          }
+        ]
       }
     ];
 
